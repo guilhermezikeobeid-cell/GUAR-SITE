@@ -1,0 +1,3463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GUARÁ CONFLICT — Loja Oficial e Comunidade</title>
+  <style>
+    :root {
+      --bg: #070709;
+      --panel: #0e0f13;
+      --panel-2: #14161c;
+      --border: rgba(255, 255, 255, 0.1);
+      --orange: #f97316;
+      --orange-bright: #fb923c;
+      --orange-dim: rgba(249, 115, 22, 0.16);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --green: #4ade80;
+      --yellow: #facc15;
+      --red: #f87171;
+      --purple: #c084fc;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(249, 115, 22, 0.14), transparent 38%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        var(--bg);
+      background-size: auto, 48px 48px, 48px 48px, auto;
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; color: inherit; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px 84px; }
+
+    /* Cabeçalho fixo */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 7, 9, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 24px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(160deg, #fb923c, #ea580c);
+      color: #09090b;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 18px rgba(249, 115, 22, 0.38);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      font-size: 15px;
+      line-height: 1.05;
+      white-space: nowrap;
+    }
+    .brand-title span { color: var(--orange); }
+    .brand-sub {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1 1 auto;
+      gap: 6px;
+      padding: 6px 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      position: relative;
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: #d4d4d8;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-btn:hover {
+      background: rgba(249, 115, 22, 0.1);
+      border-color: rgba(249, 115, 22, 0.45);
+      color: #fff7ed;
+      transform: translateY(-1px);
+    }
+    .nav-btn.active {
+      border-color: rgba(251, 146, 60, 0.85);
+      background: linear-gradient(180deg, rgba(249, 115, 22, 0.28) 0%, rgba(249, 115, 22, 0.12) 100%);
+      color: #ffedd5;
+      box-shadow:
+        0 0 12px rgba(249, 115, 22, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .nav-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 18%;
+      right: 18%;
+      bottom: -1px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, #fdba74, #f97316, #fdba74, transparent);
+      box-shadow: 0 0 10px rgba(251, 146, 60, 0.9);
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .pill {
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .nav-actions .pill { padding: 7px 10px; font-size: 10.5px; }
+    .pill.discord { background: #312e81; border-color: #6366f1; }
+    .pill.whatsapp { background: #064e3b; border-color: #10b981; }
+    .pill.cart { background: var(--orange); border-color: var(--orange-bright); color: #09090b; }
+
+    /* Hero ampliado e destacado */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      margin-top: 26px;
+      min-height: 410px;
+      border: 1px solid rgba(249, 115, 22, 0.55);
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(249, 115, 22, 0.32), transparent 46%),
+        radial-gradient(circle at 88% 82%, rgba(251, 146, 60, 0.14), transparent 48%),
+        linear-gradient(130deg, rgba(44, 19, 8, 0.92) 0%, rgba(14, 15, 20, 0.97) 48%, rgba(8, 9, 13, 1) 100%);
+      padding: 44px 42px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow:
+        0 24px 68px rgba(0, 0, 0, 0.58),
+        0 0 54px rgba(249, 115, 22, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, transparent 0%, rgba(251, 146, 60, 0.08) 50%, transparent 100%);
+      height: 120px;
+      animation: heroScan 6.5s linear infinite;
+      z-index: 1;
+    }
+    @keyframes heroScan {
+      0% { transform: translateY(-130%); opacity: 0; }
+      18% { opacity: 0.85; }
+      82% { opacity: 0.85; }
+      100% { transform: translateY(460%); opacity: 0; }
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      pointer-events: none;
+      border-radius: 14px;
+      background:
+        linear-gradient(to right, var(--orange-bright) 2px, transparent 2px) 0 0 / 26px 26px no-repeat,
+        linear-gradient(to bottom, var(--orange-bright) 2px, transparent 2px) 0 0 / 26px 26px no-repeat,
+        linear-gradient(to left, var(--orange-bright) 2px, transparent 2px) 100% 0 / 26px 26px no-repeat,
+        linear-gradient(to bottom, var(--orange-bright) 2px, transparent 2px) 100% 0 / 26px 26px no-repeat,
+        linear-gradient(to right, var(--orange-bright) 2px, transparent 2px) 0 100% / 26px 26px no-repeat,
+        linear-gradient(to top, var(--orange-bright) 2px, transparent 2px) 0 100% / 26px 26px no-repeat,
+        linear-gradient(to left, var(--orange-bright) 2px, transparent 2px) 100% 100% / 26px 26px no-repeat,
+        linear-gradient(to top, var(--orange-bright) 2px, transparent 2px) 100% 100% / 26px 26px no-repeat;
+      filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.55));
+      z-index: 2;
+    }
+    .hero > * { position: relative; z-index: 3; }
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; padding: 30px 24px; min-height: auto; }
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 146, 60, 0.65);
+      background: rgba(249, 115, 22, 0.18);
+      color: #ffedd5;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      box-shadow: 0 0 18px rgba(249, 115, 22, 0.22);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange-bright);
+      box-shadow: 0 0 10px var(--orange);
+    }
+    .hero h1 {
+      margin: 18px 0 14px;
+      font-size: clamp(44px, 7vw, 76px);
+      line-height: 0.94;
+      letter-spacing: -0.03em;
+      font-weight: 950;
+      text-shadow: 0 0 32px rgba(249, 115, 22, 0.28);
+    }
+    .hero h1 span {
+      color: var(--orange);
+      text-shadow: 0 0 38px rgba(249, 115, 22, 0.55);
+    }
+    .hero p {
+      margin: 0;
+      color: #e4e4e7;
+      font-size: 16px;
+      line-height: 1.65;
+      max-width: 56ch;
+    }
+
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .btn-hero-primary {
+      border: 1px solid #fed7aa;
+      border-radius: 11px;
+      padding: 13px 22px;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #fb923c, #ea580c);
+      color: #09090b;
+      cursor: pointer;
+      box-shadow: 0 0 26px rgba(249, 115, 22, 0.42);
+    }
+    .btn-hero-secondary {
+      border: 1px solid rgba(251, 146, 60, 0.55);
+      border-radius: 11px;
+      padding: 13px 20px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(15, 17, 23, 0.85);
+      color: #ffedd5;
+      cursor: pointer;
+    }
+
+    .notice-box {
+      position: relative;
+      border: 1px solid rgba(251, 146, 60, 0.55);
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(24, 16, 11, 0.96), rgba(10, 11, 15, 0.98));
+      padding: 22px;
+      box-shadow: 0 0 32px rgba(249, 115, 22, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .notice-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(249, 115, 22, 0.25);
+    }
+    .notice-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--orange-bright);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+    }
+    .notice-item {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: 3px solid var(--orange-bright);
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(28, 22, 18, 0.92), rgba(15, 17, 23, 0.96));
+      padding: 16px;
+      margin-top: 12px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .notice-item:hover { transform: translateX(3px); border-color: var(--orange-bright); }
+    .notice-item-title { font-weight: 900; font-size: 15px; line-height: 1.35; margin-top: 6px; color: #fff; }
+    .notice-item-sub { font-size: 12.5px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+
+    /* Seções */
+    section.block { margin-top: 38px; }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .sec-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--orange);
+      font-weight: 800;
+    }
+    .sec-title { margin: 2px 0 0; font-size: 24px; font-weight: 900; }
+
+    /* HUD Cronologia */
+    .hud-panel {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(249, 115, 22, 0.5);
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 50% -15%, rgba(249, 115, 22, 0.22), transparent 55%),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 1px, transparent 1px, transparent 4px),
+        linear-gradient(180deg, rgba(249, 115, 22, 0.08), #090a0d 34%, #07080b);
+      padding: 24px 22px 26px;
+      box-shadow: 0 0 42px rgba(249, 115, 22, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .hud-corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: var(--orange-bright);
+      border-style: solid;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .hud-corner.tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; border-top-left-radius: 6px; }
+    .hud-corner.tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; border-top-right-radius: 6px; }
+    .hud-corner.bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; border-bottom-left-radius: 6px; }
+    .hud-corner.br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; border-bottom-right-radius: 6px; }
+
+    .hud-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(249, 115, 22, 0.22);
+    }
+    .hud-live-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-family: ui-monospace, monospace;
+      color: var(--orange-bright);
+      letter-spacing: 0.14em;
+      font-weight: 800;
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(249, 115, 22, 0.18);
+      border: 1px solid rgba(249, 115, 22, 0.55);
+      color: #ffedd5;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+    }
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--orange-bright);
+      box-shadow: 0 0 10px var(--orange-bright);
+      animation: livePulse 1.4s ease-in-out infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.45; }
+    }
+    .hud-chips { display: flex; gap: 8px; flex-wrap: wrap; font-size: 11px; font-family: ui-monospace, monospace; }
+    .chip {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(18, 20, 26, 0.92);
+      color: #e4e4e7;
+      white-space: nowrap;
+    }
+    .chip.orange {
+      border-color: rgba(249, 115, 22, 0.65);
+      color: #ffedd5;
+      background: linear-gradient(90deg, rgba(249, 115, 22, 0.22), rgba(249, 115, 22, 0.1));
+    }
+
+    .hud-timeline-wrap { position: relative; z-index: 2; }
+    .hud-connector {
+      position: absolute;
+      top: 50%;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      transform: translateY(-50%);
+      background: linear-gradient(90deg, rgba(249, 115, 22, 0.95), rgba(255, 255, 255, 0.08));
+      z-index: 0;
+      pointer-events: none;
+    }
+    .season-grid-hud {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 860px) {
+      .season-grid-hud { grid-template-columns: 1fr; }
+      .hud-connector { display: none; }
+    }
+
+    .hud-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: linear-gradient(180deg, rgba(20, 22, 29, 0.96), rgba(10, 11, 15, 0.98));
+      padding: 18px 16px 16px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .hud-card:hover { transform: translateY(-4px); border-color: rgba(249, 115, 22, 0.55); }
+    .hud-card.active {
+      border-color: var(--orange-bright);
+      background:
+        radial-gradient(circle at 50% 32%, rgba(249, 115, 22, 0.26), transparent 60%),
+        linear-gradient(180deg, rgba(46, 20, 8, 0.92), #120d09 55%, #0c0d11);
+      box-shadow: 0 0 34px rgba(249, 115, 22, 0.28);
+    }
+    .hud-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-family: ui-monospace, monospace;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+    }
+    .status-badge.active {
+      border-color: rgba(249, 115, 22, 0.65);
+      background: rgba(249, 115, 22, 0.18);
+      color: #ffedd5;
+    }
+
+    .diamond-wrap { height: 92px; display: grid; place-items: center; margin: 12px 0 10px; position: relative; }
+    .radar-ring {
+      position: absolute;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: 1px solid rgba(249, 115, 22, 0.55);
+      animation: pulseRing 2.2s infinite ease-out;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.7); opacity: 0.95; }
+      100% { transform: scale(1.38); opacity: 0; }
+    }
+
+    /* Vetores militares de teatro na Temporada */
+    .season-vector-badge {
+      position: relative;
+      z-index: 2;
+      width: 78px;
+      height: 78px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(160deg, rgba(25, 28, 37, 0.96), rgba(10, 11, 15, 0.98));
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hud-card:hover .season-vector-badge {
+      transform: scale(1.04);
+      border-color: rgba(249, 115, 22, 0.55);
+    }
+    .hud-card.active .season-vector-badge {
+      border-color: rgba(251, 146, 60, 0.85);
+      background: radial-gradient(circle at 50% 35%, rgba(249, 115, 22, 0.28), rgba(15, 11, 9, 0.98) 72%);
+      box-shadow: 0 0 24px rgba(249, 115, 22, 0.35);
+    }
+    .strip-vector-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(11, 13, 18, 0.92);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .strip.active .strip-vector-box {
+      border-color: rgba(251, 146, 60, 0.65);
+      background: radial-gradient(circle at 50% 35%, rgba(249, 115, 22, 0.24), rgba(13, 11, 10, 0.96) 75%);
+    }
+    .strip-left-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .meter-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      font-size: 10px;
+      font-family: ui-monospace, monospace;
+      color: var(--muted);
+    }
+    .hud-card.active .meter-meta { color: #fdba74; }
+    .meter { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-top: 6px; }
+    .meter > div { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ea580c, #fb923c, #fde047); }
+
+    /* Faixas horizontais de temporada */
+    .season-strips { display: flex; flex-direction: column; gap: 14px; margin-top: 20px; }
+    .strip {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-left: 4px solid rgba(113, 113, 122, 0.45);
+      background: linear-gradient(120deg, rgba(20, 22, 29, 0.96), rgba(10, 11, 15, 0.99));
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 235px 1fr 195px;
+      gap: 22px;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .strip.active {
+      border-color: rgba(249, 115, 22, 0.65);
+      border-left: 4px solid var(--orange-bright);
+      background:
+        radial-gradient(circle at 6% 50%, rgba(249, 115, 22, 0.18), transparent 48%),
+        linear-gradient(120deg, rgba(46, 20, 8, 0.55), rgba(10, 11, 15, 0.99));
+    }
+    .strip-watermark {
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 92px;
+      font-weight: 950;
+      font-family: ui-monospace, monospace;
+      color: rgba(255, 255, 255, 0.03);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .strip-left, .strip-center, .strip-right { position: relative; z-index: 2; }
+    .strip-op-pill {
+      display: inline-flex;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-family: ui-monospace, monospace;
+      font-weight: 800;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 8px;
+    }
+    .strip.active .strip-op-pill {
+      color: #ffedd5;
+      background: rgba(249, 115, 22, 0.18);
+      border-color: rgba(249, 115, 22, 0.5);
+    }
+    .strip-label {
+      font-size: 11px;
+      font-family: ui-monospace, monospace;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .strip.active .strip-label { color: var(--orange-bright); }
+    .strip-name { font-size: 22px; font-weight: 900; color: #fff; margin-top: 2px; }
+    .strip-center { border-left: 1px solid rgba(255, 255, 255, 0.09); padding-left: 22px; }
+    .strip-briefing { margin: 0; font-size: 14px; line-height: 1.65; color: #f4f4f5; }
+    .strip-right { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; text-align: right; }
+    .strip-progress-label { font-family: ui-monospace, monospace; font-size: 10px; font-weight: 800; color: var(--muted); margin-bottom: 5px; }
+    .strip.active .strip-progress-label { color: #fdba74; }
+    .strip-meter { width: 100%; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+    .strip-meter > div { height: 100%; background: linear-gradient(90deg, #ea580c, #fb923c, #fde047); }
+    @media (max-width: 860px) {
+      .strip { grid-template-columns: 1fr; gap: 14px; }
+      .strip-center { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-left: 0; padding-top: 14px; }
+      .strip-right { align-items: flex-start; text-align: left; }
+    }
+
+    /* Grids e cards de loja com vetores SVG */
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 14px; align-items: stretch; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(20, 22, 29, 0.95), rgba(11, 12, 16, 0.98));
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .vip-card {
+      height: 100%;
+      border-color: rgba(255, 255, 255, 0.12);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .vip-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(251, 146, 60, 0.55);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42), 0 0 22px rgba(249, 115, 22, 0.12);
+    }
+    .vip-card-top { display: flex; flex-direction: column; flex: 1 1 auto; }
+    .vip-rank-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(250, 204, 21, 0.36);
+      background: linear-gradient(90deg, rgba(250, 204, 21, 0.14), rgba(249, 115, 22, 0.06));
+      margin-bottom: 12px;
+    }
+    .vip-rank-label {
+      font-family: ui-monospace, monospace;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #fde68a;
+      text-transform: uppercase;
+    }
+    .vip-rank-value {
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #fef08a;
+      text-align: right;
+    }
+    .vip-groups { display: flex; flex-direction: column; gap: 10px; flex: 1 1 auto; }
+    .vip-group {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(9, 10, 14, 0.72);
+    }
+    .vip-group-title {
+      font-family: ui-monospace, monospace;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--orange-bright);
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .vip-group-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .vip-group-list li {
+      position: relative;
+      padding-left: 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: #e4e4e7;
+    }
+    .vip-group-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--orange-bright);
+    }
+    .vip-card-footer {
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: auto;
+    }
+    .store-vector-box {
+      height: 112px;
+      border-radius: 11px;
+      border: 1px solid rgba(249, 115, 22, 0.28);
+      background: radial-gradient(circle at 50% 35%, rgba(249, 115, 22, 0.16), rgba(9, 10, 14, 0.94) 75%);
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+    }
+
+    /* Vantagens VIP em mini-cartões táticos */
+    .vip-perks-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .vip-perk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-left: 3px solid rgba(251, 146, 60, 0.65);
+      background: linear-gradient(135deg, rgba(16, 18, 24, 0.95), rgba(9, 10, 14, 0.98));
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: #e4e4e7;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      transition: border-color 0.16s ease, transform 0.16s ease, background 0.16s ease;
+    }
+    .vip-perk-item:hover {
+      transform: translateX(2px);
+      border-color: rgba(251, 146, 60, 0.55);
+    }
+    .vip-perk-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .vip-perk-text {
+      min-width: 0;
+      word-break: break-word;
+    }
+    .vip-perk-item.perk-rank {
+      border-color: rgba(250, 204, 21, 0.45);
+      border-left-color: #facc15;
+      background: linear-gradient(135deg, rgba(66, 46, 8, 0.42), rgba(14, 12, 8, 0.96));
+      color: #fef08a;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.12), inset 0 1px 0 rgba(254, 240, 138, 0.14);
+    }
+    .vip-perk-item.perk-rank .vip-perk-icon {
+      background: rgba(250, 204, 21, 0.18);
+      border-color: rgba(250, 204, 21, 0.55);
+    }
+    .vip-perk-item.perk-item {
+      border-color: rgba(251, 146, 60, 0.45);
+      border-left-color: #fb923c;
+      background: linear-gradient(135deg, rgba(62, 26, 9, 0.44), rgba(14, 11, 9, 0.96));
+      color: #ffedd5;
+      box-shadow: 0 0 14px rgba(249, 115, 22, 0.13), inset 0 1px 0 rgba(255, 237, 213, 0.12);
+    }
+    .vip-perk-item.perk-item .vip-perk-icon {
+      background: rgba(249, 115, 22, 0.2);
+      border-color: rgba(251, 146, 60, 0.55);
+    }
+    .vip-perk-item.perk-system {
+      border-color: rgba(226, 232, 240, 0.24);
+      border-left-color: #cbd5e1;
+      background: linear-gradient(135deg, rgba(25, 30, 40, 0.88), rgba(11, 13, 18, 0.97));
+      color: #f8fafc;
+    }
+    .vip-perk-item.perk-system .vip-perk-icon {
+      background: rgba(226, 232, 240, 0.12);
+      border-color: rgba(226, 232, 240, 0.35);
+    }
+
+    /* Novidades editoriais limpas e informativas */
+    .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .news-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-left: 3px solid var(--orange);
+      background: linear-gradient(170deg, rgba(21, 23, 31, 0.96), rgba(9, 10, 14, 0.99));
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .news-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(251, 146, 60, 0.55);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+    .news-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-family: ui-monospace, monospace;
+      color: var(--muted);
+    }
+    .news-dispatch {
+      font-family: ui-monospace, monospace;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--orange-bright);
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(249, 115, 22, 0.11);
+      border: 1px solid rgba(249, 115, 22, 0.32);
+    }
+    .news-title {
+      margin: 10px 0 6px;
+      font-size: 19px;
+      line-height: 1.25;
+      font-weight: 900;
+      color: #fff;
+    }
+    .news-copy {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #d4d4d8;
+    }
+    .news-card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+    }
+    .news-impact-inline { color: var(--muted); line-height: 1.4; }
+    .news-impact-inline strong { color: var(--orange-bright); font-weight: 800; }
+    .news-link-btn {
+      border: 1px solid rgba(251, 146, 60, 0.45);
+      border-radius: 8px;
+      padding: 7px 12px;
+      background: rgba(249, 115, 22, 0.14);
+      color: #ffedd5;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .news-card:hover .news-link-btn {
+      background: var(--orange);
+      color: #09090b;
+      border-color: var(--orange-bright);
+    }
+    .news-highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 12px; }
+    .news-highlight-item { padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(249, 115, 22, 0.24); font-size: 12px; }
+    .news-highlight-item strong { display: block; font-family: ui-monospace, monospace; font-size: 10px; color: var(--orange-bright); margin-bottom: 2px; }
+    .news-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .news-tag { font-family: ui-monospace, monospace; font-size: 10.5px; font-weight: 800; color: #ffedd5; padding: 4px 10px; border-radius: 999px; background: rgba(249, 115, 22, 0.12); border: 1px solid rgba(249, 115, 22, 0.34); }
+
+    /* Bolinha flutuante do carrinho */
+    .floating-cart-wrap {
+      position: fixed;
+      right: 24px;
+      bottom: 84px;
+      z-index: 48;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .floating-cart-btn {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      border-radius: 999px;
+      border: 2px solid #fed7aa;
+      background: linear-gradient(160deg, #fb923c, #ea580c);
+      color: #09090b;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 26px rgba(249, 115, 22, 0.48);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .floating-cart-btn:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.65), 0 0 34px rgba(249, 115, 22, 0.65);
+    }
+    .floating-cart-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #09090b;
+      color: #ffedd5;
+      border: 1.5px solid #fb923c;
+      font-size: 11px;
+      font-family: ui-monospace, monospace;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+    }
+    .floating-cart-tooltip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 146, 60, 0.5);
+      background: rgba(13, 14, 19, 0.96);
+      color: #ffedd5;
+      font-size: 11.5px;
+      font-family: ui-monospace, monospace;
+      font-weight: 800;
+      text-align: center;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    @media (max-width: 600px) {
+      .floating-cart-wrap { right: 16px; bottom: 72px; }
+      .floating-cart-btn { width: 58px; height: 58px; }
+      .floating-cart-tooltip { display: none; }
+    }
+
+    /* Botões */
+    .btn-orange {
+      border: 0;
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-weight: 800;
+      background: var(--orange);
+      color: #09090b;
+      cursor: pointer;
+    }
+    .btn-orange:hover { background: var(--orange-bright); }
+    .btn-orange:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-ghost {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 9px;
+      padding: 9px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.04);
+      color: #f4f4f5;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: var(--orange-bright); color: #ffedd5; }
+    .btn-discord-claim {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid #818cf8;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 13px;
+      font-weight: 900;
+      background: linear-gradient(180deg, #4f46e5, #312e81);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    /* Mods */
+    .mod-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .mod-box {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 15px;
+      background: linear-gradient(180deg, rgba(20, 22, 30, 0.97), rgba(10, 11, 16, 0.99));
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+    .mod-top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3.5px;
+      background: var(--mod-color, var(--orange));
+      box-shadow: 0 0 14px var(--mod-color, var(--orange));
+    }
+    .mod-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .mod-head-left { display: flex; align-items: center; gap: 10px; }
+    .mod-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.03);
+      flex-shrink: 0;
+    }
+    .mod-tag {
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 4px 9px;
+      border-radius: 7px;
+      display: inline-block;
+    }
+    .mod-count {
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: #e4e4e7;
+      white-space: nowrap;
+    }
+    .mod-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+    .mod-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(8, 9, 13, 0.85);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .mod-item:hover { border-color: rgba(249, 115, 22, 0.42); transform: translateX(2px); }
+    .mod-item-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .mod-item-name { font-size: 13.5px; font-weight: 800; color: #f4f4f5; word-break: break-word; }
+    .mod-status-pill {
+      align-self: flex-start;
+      font-family: ui-monospace, monospace;
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .mod-copy-btn {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-family: ui-monospace, monospace;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.05);
+      color: #e4e4e7;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .mod-copy-btn:hover { border-color: var(--orange-bright); background: rgba(249, 115, 22, 0.16); color: #ffedd5; }
+    .mod-empty { padding: 16px; border-radius: 10px; border: 1px dashed rgba(255, 255, 255, 0.14); color: var(--muted); font-size: 13px; text-align: center; }
+
+    /* Perfil Tático - Histórias / Personagens e Organizações */
+    .org-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(248, 113, 113, 0.42);
+      border-left: 4px solid #ef4444;
+      border-radius: 15px;
+      background:
+        radial-gradient(circle at 92% 14%, rgba(239, 68, 68, 0.14), transparent 44%),
+        linear-gradient(165deg, rgba(24, 15, 16, 0.97), rgba(10, 11, 15, 0.99));
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .org-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(248, 113, 113, 0.72);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), 0 0 24px rgba(239, 68, 68, 0.16);
+    }
+    .org-head { display: flex; align-items: flex-start; gap: 14px; }
+    .org-emblem {
+      width: 62px;
+      height: 62px;
+      border-radius: 12px;
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      background: rgba(15, 10, 11, 0.92);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .char-portrait-thumb {
+      width: 82px;
+      height: 82px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      background: #140f10;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+    .char-portrait-hero {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid rgba(248, 113, 113, 0.42);
+      margin-top: 14px;
+      background: #0b0c10;
+      display: block;
+    }
+    .dossier-quote {
+      margin: 14px 0 0;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(251, 146, 60, 0.45);
+      border-left: 4px solid var(--orange-bright);
+      background: linear-gradient(135deg, rgba(46, 20, 8, 0.42), rgba(14, 15, 20, 0.95));
+      font-style: italic;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #fff7ed;
+    }
+    .dossier-quote cite {
+      display: block;
+      margin-top: 8px;
+      font-style: normal;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--orange-bright);
+      letter-spacing: 0.06em;
+    }
+    .org-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-family: ui-monospace, monospace;
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #fecaca;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(248, 113, 113, 0.52);
+    }
+    .org-leader-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 800;
+      color: #fed7aa;
+      background: rgba(249, 115, 22, 0.14);
+      border: 1px solid rgba(251, 146, 60, 0.42);
+      margin-top: 6px;
+    }
+    .org-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; }
+    .org-meta-chip {
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      color: #e4e4e7;
+    }
+    .org-meta-chip strong {
+      display: block;
+      color: var(--orange-bright);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      margin-bottom: 2px;
+    }
+    .dossier-section {
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-left: 3px solid var(--orange);
+      border-radius: 11px;
+      background: rgba(18, 20, 27, 0.92);
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+    .dossier-section.alert {
+      border-left-color: #ef4444;
+      background: rgba(28, 16, 17, 0.92);
+      border-color: rgba(248, 113, 113, 0.28);
+    }
+    .dossier-section h4 {
+      margin: 0 0 6px;
+      font-family: ui-monospace, monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange-bright);
+    }
+    .dossier-section.alert h4 { color: #fca5a5; }
+    .dossier-section p { margin: 0; font-size: 13.5px; line-height: 1.65; color: #e4e4e7; }
+    .dossier-objectives { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-top: 10px; }
+    .dossier-obj-item {
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      font-size: 12px;
+      color: #fee2e2;
+      font-weight: 700;
+    }
+    .dossier-obj-item span { display: block; font-family: ui-monospace, monospace; font-size: 9.5px; color: #fca5a5; margin-bottom: 2px; }
+
+    /* Carrinho & Tutorial */
+    .tutorial-box {
+      margin-top: 12px;
+      border: 1px solid rgba(251, 146, 60, 0.45);
+      border-radius: 12px;
+      background: rgba(249, 115, 22, 0.07);
+      padding: 14px 16px;
+    }
+    .tutorial-steps { margin: 8px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.65; color: #f4f4f5; }
+    .cart-item-card {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: 3px solid var(--orange);
+      border-radius: 12px;
+      background: rgba(20, 22, 29, 0.92);
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .cart-item-left { display: flex; align-items: center; gap: 12px; }
+    .cart-vector-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 9px;
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      background: #0a0b0f;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .qty-controls { display: inline-flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .checkout-box {
+      border: 1px solid rgba(249, 115, 22, 0.32);
+      border-radius: 14px;
+      background: rgba(16, 18, 24, 0.95);
+      padding: 16px;
+      margin-top: 14px;
+    }
+    .checkout-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 10px; }
+    .field-label { display: block; font-size: 11px; font-family: ui-monospace, monospace; color: var(--orange-bright); margin-bottom: 5px; font-weight: 800; }
+    .field-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #090a0e;
+      color: #fff;
+      font-size: 13.5px;
+    }
+    .brcode-box { margin-top: 14px; border: 1px solid rgba(251, 146, 60, 0.55); border-radius: 12px; background: #08090c; padding: 14px; }
+    .brcode-pre {
+      margin: 10px 0 0;
+      padding: 12px;
+      border-radius: 9px;
+      background: #0d0f14;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-all;
+      color: #ffedd5;
+    }
+    .step-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+    .warn-note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #fde68a;
+      background: rgba(250, 204, 21, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      border-radius: 9px;
+      padding: 10px 12px;
+      line-height: 1.5;
+    }
+    .guide-preview-box { margin-top: 14px; border: 1px solid rgba(249, 115, 22, 0.45); border-radius: 12px; background: #0b0c11; padding: 12px; }
+    .guide-preview-img { width: 100%; max-height: 360px; object-fit: contain; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.12); background: #070709; display: block; }
+
+    /* Modais e Toast */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 740px; max-height: 90vh; overflow-y: auto; border-radius: 16px; border: 1px solid rgba(249, 115, 22, 0.55); background: #0d0e13; padding: 24px; }
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 160px;
+      z-index: 80;
+      background: #141419;
+      border: 1px solid rgba(249, 115, 22, 0.65);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: 0.2s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .hidden { display: none !important; }
+
+    /* =====================================================================
+       MECÂNICAS TÁTICAS GLOBAIS: SHEEN, LIFT, PRESS, RIPPLE E CANTONEIRAS
+       ===================================================================== */
+    .pill.sound-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-color: rgba(249, 115, 22, 0.42);
+      background: rgba(249, 115, 22, 0.12);
+      color: #ffedd5;
+    }
+    .pill.sound-toggle.muted {
+      border-color: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: #a1a1aa;
+    }
+
+    /* Sheen Sweep diagonal em botões */
+    .btn-orange,
+    .btn-hero-primary,
+    .btn-hero-secondary,
+    .btn-ghost,
+    .btn-discord-claim,
+    .news-link-btn,
+    .mod-copy-btn,
+    .pill {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.2s ease,
+                  border-color 0.2s ease,
+                  background-color 0.2s ease,
+                  filter 0.16s ease;
+    }
+    .btn-orange::before,
+    .btn-hero-primary::before,
+    .btn-hero-secondary::before,
+    .btn-ghost::before,
+    .btn-discord-claim::before,
+    .news-link-btn::before,
+    .mod-copy-btn::before,
+    .pill::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
+      transform: skewX(-22deg);
+      pointer-events: none;
+      transition: none;
+    }
+    .btn-orange:hover::before,
+    .btn-hero-primary:hover::before,
+    .btn-hero-secondary:hover::before,
+    .btn-ghost:hover::before,
+    .btn-discord-claim:hover::before,
+    .news-link-btn:hover::before,
+    .mod-copy-btn:hover::before,
+    .pill:hover::before {
+      left: 145%;
+      transition: left 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Mechanical Press físico em todo elemento clicável */
+    button:active:not(:disabled),
+    .pill:active,
+    .nav-btn:active,
+    .qty-btn:active,
+    .floating-cart-btn:active {
+      transform: scale(0.96) translateY(1px) !important;
+      filter: brightness(1.08);
+    }
+
+    /* Tactical Lift, Glow e Cantoneiras nos Cards */
+    .card,
+    .hud-card,
+    .strip,
+    .news-card,
+    .mod-box,
+    .org-card,
+    .notice-item,
+    .cart-item-card {
+      position: relative;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.2s ease,
+                  box-shadow 0.22s ease;
+    }
+    .card::after,
+    .news-card::after,
+    .mod-box::after,
+    .org-card::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      pointer-events: none;
+      border-radius: 10px;
+      opacity: 0;
+      transition: opacity 0.2s ease, inset 0.2s ease;
+      background:
+        linear-gradient(to right, rgba(251, 146, 60, 0.9) 2px, transparent 2px) 0 0 / 14px 14px no-repeat,
+        linear-gradient(to bottom, rgba(251, 146, 60, 0.9) 2px, transparent 2px) 0 0 / 14px 14px no-repeat,
+        linear-gradient(to left, rgba(251, 146, 60, 0.9) 2px, transparent 2px) 100% 0 / 14px 14px no-repeat,
+        linear-gradient(to bottom, rgba(251, 146, 60, 0.9) 2px, transparent 2px) 100% 0 / 14px 14px no-repeat,
+        linear-gradient(to right, rgba(251, 146, 60, 0.9) 2px, transparent 2px) 0 100% / 14px 14px no-repeat,
+        linear-gradient(to top, rgba(251, 146, 60, 0.9) 2px, transparent 2px) 0 100% / 14px 14px no-repeat,
+        linear-gradient(to left, rgba(251, 146, 60, 0.9) 2px, transparent 2px) 100% 100% / 14px 14px no-repeat,
+        linear-gradient(to top, rgba(251, 146, 60, 0.9) 2px, transparent 2px) 100% 100% / 14px 14px no-repeat;
+    }
+    .card:hover,
+    .news-card:hover,
+    .mod-box:hover,
+    .org-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(251, 146, 60, 0.62);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.48), 0 0 24px rgba(249, 115, 22, 0.16);
+    }
+    .card:hover::after,
+    .news-card:hover::after,
+    .mod-box:hover::after,
+    .org-card:hover::after {
+      opacity: 1;
+      inset: 4px;
+    }
+
+    /* Ripple / Flash Tático na posição do clique */
+    .tactical-ripple {
+      position: fixed;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      border: 2px solid rgba(251, 146, 60, 0.95);
+      background: rgba(249, 115, 22, 0.22);
+      box-shadow: 0 0 16px rgba(249, 115, 22, 0.65);
+      transform: translate(-50%, -50%) scale(0.3);
+      pointer-events: none;
+      z-index: 9999;
+      animation: tacticalRippleAnim 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes tacticalRippleAnim {
+      0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0.95; }
+      100% { transform: translate(-50%, -50%) scale(3.4); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <div class="brand-badge">GC</div>
+        <div>
+          <div class="brand-title">GUARÁ <span>CONFLICT</span></div>
+          <div class="brand-sub">SERVIDOR PVE - BRASILEIRO</div>
+        </div>
+      </div>
+
+      <nav class="nav-links" id="navLinks">
+        <button class="nav-btn active" data-tab="PRINCIPAL">PRINCIPAL</button>
+        <button class="nav-btn" data-tab="TEMPORADA">TEMPORADA</button>
+        <button class="nav-btn" data-tab="NOVIDADES">NOVIDADES</button>
+        <button class="nav-btn" data-tab="LOJA VIP">LOJA VIP</button>
+        <button class="nav-btn" data-tab="PATCH">PATCH</button>
+        <button class="nav-btn" data-tab="ROUPAS E ITENS">ROUPAS E ITENS</button>
+        <button class="nav-btn" data-tab="LISTA MOD">LISTA MOD</button>
+        <button class="nav-btn" data-tab="HISTÓRIAS">HISTÓRIAS</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="pill sound-toggle" id="soundToggleBtn" type="button" aria-label="Alternar som tático" title="Som Tático (CS 1.6)">
+          <svg id="soundIconOn" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M11 5L6 9H3V15H6L11 19V5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M15.5 8.5C16.8 9.8 16.8 14.2 15.5 15.5M18.8 5.8C21.5 8.5 21.5 15.5 18.8 18.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <svg id="soundIconOff" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M11 5L6 9H3V15H6L11 19V5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M16 9L21 15M21 9L16 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span id="soundToggleLabel">SOM ON</span>
+        </button>
+        <a class="pill discord" href="https://discord.gg/EmfRHtjsZ2" target="_blank" rel="noopener noreferrer">DISCORD</a>
+        <a class="pill whatsapp" href="https://chat.whatsapp.com/DjYjeqHgQVI41RpHYlUfGt" target="_blank" rel="noopener noreferrer">WHATSAPP</a>
+        <button class="pill cart" id="openCartBtn" type="button">CARRINHO <span id="cartCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero" data-tabs="PRINCIPAL">
+      <div>
+        <div class="kicker"><span class="dot"></span> COMUNIDADE E LOJA GUARÁ</div>
+        <h1>GUARÁ <span>CONFLICT</span></h1>
+        <p>Loja oficial e portal do servidor PVE Brasileiro. Garanta seu nível VIP, patches oficiais RHS e GRS, camiseta da comunidade e acompanhe temporadas, mods e histórias.</p>
+        <div class="hero-cta-row">
+          <button class="btn-hero-primary" type="button" onclick="switchTab('LOJA VIP')">Explorar Loja VIP</button>
+          <button class="btn-hero-secondary" type="button" onclick="switchTab('TEMPORADA')">Ver Cronologia</button>
+        </div>
+      </div>
+
+      <div class="notice-box">
+        <div class="notice-head">
+          <span class="notice-live"><span class="live-dot"></span> ÚLTIMOS AVISOS</span>
+          <button class="pill" type="button" onclick="switchTab('NOVIDADES')">VER TODAS</button>
+        </div>
+        <div id="heroNotices"></div>
+      </div>
+    </section>
+
+    <!-- TEMPORADA -->
+    <section class="block" data-tabs="PRINCIPAL,TEMPORADA">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">CRONOLOGIA OPERACIONAL</div>
+          <h2 class="sec-title">TEMPORADA</h2>
+        </div>
+      </div>
+
+      <div class="hud-panel">
+        <span class="hud-corner tl"></span>
+        <span class="hud-corner tr"></span>
+        <span class="hud-corner bl"></span>
+        <span class="hud-corner br"></span>
+
+        <div class="hud-top">
+          <div>
+            <div class="hud-live-row">
+              <span class="live-pill"><span class="live-dot"></span> LIVE</span>
+              <span>SAT-LINK // TELEMETRIA DE TEATRO</span>
+            </div>
+            <div style="font-size:22px;font-weight:900;margin-top:4px;">CRONOLOGIA DE TEMPORADA</div>
+          </div>
+          <div class="hud-chips">
+            <span class="chip orange" id="hudCoords">TEATRO: EGITO (30.0444° N, 31.2357° E)</span>
+            <span class="chip" id="hudOpStatus">OP-01 • EM ANDAMENTO</span>
+          </div>
+        </div>
+
+        <div class="hud-timeline-wrap">
+          <div class="hud-connector"></div>
+          <div class="season-grid-hud" id="hudSeasons"></div>
+        </div>
+      </div>
+
+      <div class="season-strips" id="seasonStrips"></div>
+    </section>
+
+    <!-- NOVIDADES -->
+    <section class="block" data-tabs="PRINCIPAL,NOVIDADES">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">COMUNICAÇÃO OFICIAL</div>
+          <h2 class="sec-title">NOVIDADES</h2>
+        </div>
+      </div>
+      <div class="news-grid" id="newsGrid"></div>
+    </section>
+
+    <!-- LOJA VIP -->
+    <section class="block" data-tabs="PRINCIPAL,LOJA VIP">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">5 CLASSIFICAÇÕES</div>
+          <h2 class="sec-title">LOJA VIP</h2>
+        </div>
+      </div>
+      <div class="grid-5" id="vipGrid"></div>
+    </section>
+
+    <!-- PATCH -->
+    <section class="block" data-tabs="PRINCIPAL,PATCH">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">IDENTIFICAÇÃO TÁTICA</div>
+          <h2 class="sec-title">PATCH</h2>
+        </div>
+      </div>
+      <div class="grid-2" id="patchGrid"></div>
+    </section>
+
+    <!-- ROUPAS E ITENS -->
+    <section class="block" data-tabs="PRINCIPAL,ROUPAS E ITENS">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">MERCHANDISING</div>
+          <h2 class="sec-title">ROUPAS E ITENS</h2>
+        </div>
+      </div>
+      <div class="card" style="flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+          <div class="cart-vector-thumb" style="width:86px;height:86px;" id="shirtVectorBox"></div>
+          <div>
+            <div style="font-size:11px;color:var(--orange);font-weight:800;">ITEM VIRTUAL • ARTE A DEFINIR</div>
+            <h3 style="margin:4px 0;">Camiseta Personalizada GUARÁ CONFLICT</h3>
+            <p style="margin:0;color:var(--muted);font-size:14px;">Camiseta personalizada em game (item virtual, sem envio físico) — arte/identidade visual a definir no ticket.</p>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <strong style="font-size:22px;">R$ 30,00</strong>
+          <button class="btn-orange" type="button" onclick="addToCart('Camiseta Personalizada GUARÁ CONFLICT (Item Virtual In-Game)', 30)">Adicionar ao Carrinho</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LISTA MOD -->
+    <section class="block" data-tabs="PRINCIPAL,LISTA MOD">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">MANIFESTO DO SERVIDOR</div>
+          <h2 class="sec-title">LISTA MOD</h2>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <input id="modSearch" placeholder="Buscar mod..." style="padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--panel);" />
+          <button class="btn-ghost" id="downloadModsBtn" type="button" style="display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-color:rgba(249,115,22,0.45);color:#ffedd5;white-space:nowrap;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3V15M12 15L7 10M12 15L17 10M4 20H20" stroke="#fb923c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Baixar Imagem
+          </button>
+        </div>
+      </div>
+      <div class="mod-cols" id="modCols"></div>
+    </section>
+
+    <!-- HISTÓRIAS -->
+    <section class="block" data-tabs="PRINCIPAL,HISTÓRIAS">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">LORE &amp; ARQUIVO</div>
+          <h2 class="sec-title">HISTÓRIAS</h2>
+        </div>
+      </div>
+      <div class="grid-2">
+        <!-- ORGANIZAÇÃO: GRUPO BARKOV'S -->
+        <article class="org-card">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+              <span style="font-family:ui-monospace,monospace;font-size:10.5px;color:var(--orange-bright);font-weight:800;letter-spacing:0.12em;">ORGANIZAÇÃO</span>
+              <span class="org-status-pill">CLASSIFICAÇÃO ULTRASSECRETA</span>
+            </div>
+
+            <div class="org-head">
+              <img
+                class="char-portrait-thumb"
+                src="https://imgs.search.brave.com/bOHAZlVABhjeoRLm-gED9PEdzyxgSy0rLGbDsm0boTs/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9wcmV2/aWV3LnJlZGQuaXQv/NGR4OG9iejE0Z2c2/MS5wbmc_d2lkdGg9/NjQwJmNyb3A9c21h/cnQmYXV0bz13ZWJw/JnM9NTJmMjY2OWFj/NWYyNDA4YmFhNTQ1/YWJhNzRjYmE3MDBi/ODhhOGQwYg"
+                alt="Grupo Barkov's"
+                onerror="this.onerror=null;this.src='https://placehold.co/240x240/180f10/fca5a5?text=BARKOV%27S';"
+              />
+              <div>
+                <h3 style="margin:0;font-size:20px;font-weight:950;letter-spacing:0.02em;color:#fff;">GRUPO BARKOV'S</h3>
+                <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Barkov's Forces</div>
+                <span class="org-leader-pill">GEN. ROMAN BARKOV ("NOVYY KOROL")</span>
+              </div>
+            </div>
+
+            <p style="margin:12px 0;font-size:13.5px;line-height:1.58;color:#d4d4d8;">
+              Divisão irregular das Forças Terrestres Russas formada em 1999 durante "A Anexação" de Urzikstan, leal pessoalmente a Roman Barkov.
+            </p>
+
+            <div class="org-meta-grid">
+              <div class="org-meta-chip"><strong>FUNDAÇÃO</strong>1999</div>
+              <div class="org-meta-chip"><strong>OPERAÇÃO</strong>20 ANOS</div>
+              <div class="org-meta-chip"><strong>ALVO</strong>URZIKSTAN</div>
+              <div class="org-meta-chip"><strong>STATUS</strong>INATIVA / REPUDIADA</div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08);flex-wrap:wrap;">
+            <span style="font-family:ui-monospace,monospace;font-size:10px;color:#fca5a5;font-weight:800;">AMEAÇA: GUERRA QUÍMICA</span>
+            <button class="btn-orange" id="openBarkovDossierBtn" type="button">Abrir Dossiê Completo →</button>
+          </div>
+        </article>
+
+        <!-- PERSONAGEM: PETRIKOV -->
+        <article class="org-card">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+              <span style="font-family:ui-monospace,monospace;font-size:10.5px;color:var(--orange-bright);font-weight:800;letter-spacing:0.12em;">PERSONAGENS</span>
+              <span class="org-status-pill">CLASSIFICAÇÃO ULTRASSECRETA</span>
+            </div>
+
+            <div class="org-head">
+              <img
+                class="char-portrait-thumb"
+                src="https://images.openai.com/static-rsc-4/AC8pnXar1ZMSSq6lYph43kY-CvCEVWKszphrrHxZX-fQTajzXZzmKDgsPgZLX1YWvyVm_Y7zR_yW-EJI_4dCCYRl9k5fMKBSkdF-kffwwywIV4w_XufBGYUfvRJXb3bbF5VRZr6SGn-7AHIqmb4lwg3GRD2ny0M-LTFobgtC7Zhw87Wpvbshm0jp75w3P4gJ?purpose=fullsize"
+                alt="Dmitri Aleksandrovich Petrikov"
+                onerror="this.onerror=null;this.src='https://placehold.co/240x240/180f10/fca5a5?text=PETRIKOV';"
+              />
+              <div>
+                <h3 style="margin:0;font-size:19px;font-weight:950;letter-spacing:0.02em;color:#fff;">PETRIKOV — O ÚLTIMO HERDEIRO DA KGB</h3>
+                <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Dmitri Aleksandrovich Petrikov</div>
+                <span class="org-leader-pill">COMANDANTE SUPREMO • FORÇAS BARKOV'S</span>
+              </div>
+            </div>
+
+            <p style="margin:12px 0;font-size:13.5px;line-height:1.58;color:#d4d4d8;">
+              Antigo agente da KGB frio, paranoico e implacável que assumiu o comando supremo das Forças Barkov's em 2019.
+            </p>
+
+            <div class="org-meta-grid">
+              <div class="org-meta-chip"><strong>NACIONALIDADE</strong>Russa</div>
+              <div class="org-meta-chip"><strong>ORIGEM</strong>KGB</div>
+              <div class="org-meta-chip"><strong>COMANDO</strong>2019</div>
+              <div class="org-meta-chip"><strong>PERFIL</strong>Frio e cruel</div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08);flex-wrap:wrap;">
+            <span style="font-family:ui-monospace,monospace;font-size:10px;color:#fca5a5;font-weight:800;">ARQUIVO // GC-PER-001</span>
+            <button class="btn-orange" id="openPetrikovDossierBtn" type="button">Abrir Dossiê Completo →</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Dossiê Petrikov -->
+  <div class="modal-backdrop" id="petrikovModal">
+    <div class="modal" style="border-color:rgba(248,113,113,0.62);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="org-status-pill">CLASSIFICAÇÃO ULTRASSECRETA</span>
+          <span class="news-dispatch" style="color:#fca5a5;border-color:rgba(248,113,113,0.4);background:rgba(239,68,68,0.12);">ARQUIVO // GC-PER-001</span>
+        </div>
+        <button class="pill" id="closePetrikovModal" type="button">Fechar</button>
+      </div>
+
+      <div style="margin-top:14px;">
+        <div style="font-family:ui-monospace,monospace;font-size:11px;color:var(--orange-bright);font-weight:800;letter-spacing:0.12em;">ARQUIVO BIOGRÁFICO • FORÇAS BARKOV'S • CLASSIFICAÇÃO ULTRASSECRETA</div>
+        <h3 style="margin:4px 0 6px;font-size:26px;font-weight:950;color:#fff;">PETRIKOV — O ÚLTIMO HERDEIRO DA KGB</h3>
+        <span class="org-leader-pill">COMANDANTE SUPREMO DAS FORÇAS BARKOV'S</span>
+      </div>
+
+      <img
+        class="char-portrait-hero"
+        src="https://images.openai.com/static-rsc-4/AC8pnXar1ZMSSq6lYph43kY-CvCEVWKszphrrHxZX-fQTajzXZzmKDgsPgZLX1YWvyVm_Y7zR_yW-EJI_4dCCYRl9k5fMKBSkdF-kffwwywIV4w_XufBGYUfvRJXb3bbF5VRZr6SGn-7AHIqmb4lwg3GRD2ny0M-LTFobgtC7Zhw87Wpvbshm0jp75w3P4gJ?purpose=fullsize"
+        alt="Dmitri Aleksandrovich Petrikov — Arquivo Ultrassecreto"
+        onerror="this.onerror=null;this.src='https://placehold.co/960x360/180f10/fca5a5?text=PETRIKOV+%E2%80%94+ARQUIVO+ULTRASSECRETO';"
+      />
+
+      <div class="org-meta-grid" style="margin-top:14px;">
+        <div class="org-meta-chip"><strong>NOME</strong>Dmitri Aleksandrovich Petrikov</div>
+        <div class="org-meta-chip"><strong>NACIONALIDADE</strong>Russa</div>
+        <div class="org-meta-chip"><strong>ANTIGA ORGANIZAÇÃO</strong>KGB</div>
+        <div class="org-meta-chip"><strong>CARGO ATUAL</strong>Comandante Supremo das Forças BARKOV's</div>
+        <div class="org-meta-chip"><strong>ASSUMIU O COMANDO</strong>2019</div>
+        <div class="org-meta-chip"><strong>PERSONALIDADE</strong>Frio, paranoico, autoritário e cruel.</div>
+      </div>
+
+      <div class="dossier-section">
+        <h4>ORIGENS — O HOMEM POR TRÁS DA MÁSCARA</h4>
+        <p>Dmitri Petrikov nasceu na União Soviética, em uma família marcada pela rigidez militar e pela lealdade absoluta ao Estado. Desde jovem, demonstrava uma personalidade incomum: era reservado, calculista e apresentava uma completa ausência de empatia pelas pessoas ao seu redor. Sua inteligência chamou a atenção de recrutadores soviéticos, que posteriormente o encaminharam para os serviços de inteligência. Petrikov ingressou na KGB, onde construiu uma carreira marcada por interrogatórios, operações clandestinas e uma reputação temida até mesmo entre seus próprios colegas. Entretanto, Petrikov não era um agente comum. Sua visão de mundo era dominada por uma obsessão: acreditava que a fraqueza política e cultural do Leste Europeu havia contribuído para a decadência da antiga influência soviética. Com o passar dos anos, seu desprezo transformou-se em um ódio profundo contra praticamente todas as nações do antigo bloco oriental. Para ele, aqueles povos eram traidores de uma história que deveriam ter preservado.</p>
+      </div>
+
+      <div class="dossier-section">
+        <h4>A QUEDA DA KGB</h4>
+        <p>Com o colapso da União Soviética, Petrikov perdeu a estrutura que sustentava sua carreira. Enquanto muitos antigos agentes tentavam reconstruir suas vidas, ele passou a trabalhar nas sombras, mantendo contatos com antigos oficiais, militares e grupos clandestinos. Foi nesse período que conheceu os primeiros integrantes das forças BARKOV's. O grupo havia sido fundado por antigos combatentes e indivíduos ligados ao submundo militar russo. Seu primeiro fundador enxergava a organização como uma força independente, capaz de atuar onde os governos já não tinham influência. Petrikov enxergava algo diferente: uma oportunidade de construir seu próprio legado.</p>
+      </div>
+
+      <div class="dossier-section alert">
+        <h4>2019 — A ASCENSÃO DE PETRIKOV</h4>
+        <p>Em 2019, após a morte do primeiro fundador, a organização entrou em um período de instabilidade. Diferentes membros disputavam a sucessão, e a sobrevivência das BARKOV's estava ameaçada. Petrikov, que até então ocupava uma posição de influência dentro da organização, assumiu a liderança. Sua primeira decisão foi eliminar qualquer dúvida sobre quem estava no comando. Substituiu antigos aliados do fundador por homens de sua confiança e transformou a organização em uma estrutura extremamente rígida. As BARKOV's deixaram de ser apenas um grupo de combatentes independentes. Sob Petrikov, passaram a representar sua visão particular de poder, disciplina e domínio.</p>
+      </div>
+
+      <div class="dossier-section alert">
+        <h4>A PERSONALIDADE DO COMANDANTE</h4>
+        <p>Petrikov não é um homem movido por dinheiro ou reconhecimento público. Seu verdadeiro combustível é o controle. Ele não tolera questionamentos, considera a compaixão uma fraqueza e acredita que a lealdade deve estar acima de qualquer relação pessoal. Seu ódio pelo Leste Europeu continua sendo uma das características mais marcantes de sua personalidade. Ele considera a região responsável por uma traição histórica e não esconde seu desprezo por seus povos e governos. Apesar disso, Petrikov não é impulsivo. Sua crueldade é acompanhada por uma paciência assustadora. Ele pode esperar anos para resolver uma questão que considera pessoal.</p>
+      </div>
+
+      <div class="dossier-section">
+        <h4>O LEGADO BARKOV'S</h4>
+        <p>Atualmente, Petrikov é a figura central das forças BARKOV's. Seus subordinados o respeitam, alguns o admiram, mas poucos conseguem afirmar que realmente o conhecem. Para seus inimigos, ele é um antigo fantasma da KGB que deveria ter desaparecido junto com a União Soviética. Para seus homens, é simplesmente o comandante.</p>
+      </div>
+
+      <blockquote class="dossier-quote">
+        "A União Soviética desapareceu. Seus inimigos continuam vivos. E eu ainda tenho contas a acertar."
+        <cite>— Dmitri Aleksandrovich Petrikov</cite>
+      </blockquote>
+    </div>
+  </div>
+
+  <!-- Modal Dossiê Grupo Barkov's -->
+  <div class="modal-backdrop" id="barkovModal">
+    <div class="modal" style="border-color:rgba(248,113,113,0.62);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="org-status-pill">FORÇA IRREGULAR • 1999–2019 • REPUDIADA</span>
+          <span class="news-dispatch" style="color:#fca5a5;border-color:rgba(248,113,113,0.4);background:rgba(239,68,68,0.12);">ARQUIVO // GC-ORG-001</span>
+        </div>
+        <button class="pill" id="closeBarkovModal" type="button">Fechar</button>
+      </div>
+
+      <div style="margin-top:14px;">
+        <div style="font-family:ui-monospace,monospace;font-size:11px;color:var(--orange-bright);font-weight:800;letter-spacing:0.12em;">ORGANIZAÇÃO MILITAR</div>
+        <h3 style="margin:4px 0 4px;font-size:28px;font-weight:950;color:#fff;">GRUPO BARKOV'S <span style="font-size:16px;color:var(--muted);font-weight:700;">(Barkov's Forces)</span></h3>
+        <span class="org-leader-pill">GEN. ROMAN BARKOV ("NOVYY KOROL")</span>
+      </div>
+
+      <img
+        class="char-portrait-hero"
+        src="https://imgs.search.brave.com/bOHAZlVABhjeoRLm-gED9PEdzyxgSy0rLGbDsm0boTs/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9wcmV2/aWV3LnJlZGQuaXQv/NGR4OG9iejE0Z2c2/MS5wbmc_d2lkdGg9/NjQwJmNyb3A9c21h/cnQmYXV0bz13ZWJw/JnM9NTJmMjY2OWFj/NWYyNDA4YmFhNTQ1/YWJhNzRjYmE3MDBi/ODhhOGQwYg"
+        alt="Grupo Barkov's"
+        onerror="this.onerror=null;this.src='https://placehold.co/960x360/180f10/fca5a5?text=GRUPO+BARKOV%27S';"
+      />
+
+      <div class="org-meta-grid" style="margin-top:14px;">
+        <div class="org-meta-chip"><strong>FUNDAÇÃO</strong>1999</div>
+        <div class="org-meta-chip"><strong>OPERAÇÃO</strong>20 ANOS</div>
+        <div class="org-meta-chip"><strong>ALVO</strong>URZIKSTAN</div>
+        <div class="org-meta-chip"><strong>STATUS</strong>INATIVA / REPUDIADA</div>
+      </div>
+
+      <div class="dossier-section">
+        <h4>Origem &amp; Ascensão</h4>
+        <p>As Barkov's Forces nasceram em 1999, quando o então tenente Roman Barkov liderou o que foi chamado de "A Anexação" de Urzikstan. Ele entrou no exército ilegalmente aos 16 anos, motivado por escapar de uma vida monótona cuidando da mãe idosa.</p>
+      </div>
+
+      <div class="dossier-section alert">
+        <h4>A Invasão (1999)</h4>
+        <p>Barkov lançou ataques coordenados em vilarejos do leste de Urzikstan, região rica em recursos. Sem autorização de Moscou, usou bombas com gás clorado e agentes nervosos não autorizados. Quando civis fugiram para hospitais, ordenou que aviões de guerra bombardeassem os próprios hospitais. Em poucas horas, suas forças tomaram controle do país inteiro.</p>
+      </div>
+
+      <div class="dossier-section">
+        <h4>Formação da Força</h4>
+        <p>Divisão irregular das Forças Terrestres Russas, composta por soldados russos leais pessoalmente a Barkov (e não à Federação Russa), além de mercenários e capangas. Após a vitória, Barkov foi promovido a General e proclamou-se "Novyy Korol" (Novo Rei), mantendo Urzikstan sob lei marcial.</p>
+      </div>
+
+      <div class="dossier-section alert">
+        <h4>Programa de Armas Químicas</h4>
+        <p>Subverteu a cadeia de comando, ordenando um programa químico com três objetivos:</p>
+        <div class="dossier-objectives">
+          <div class="dossier-obj-item"><span>OBJETIVO 01</span>Zero detectabilidade</div>
+          <div class="dossier-obj-item"><span>OBJETIVO 02</span>Burlar equipamentos de proteção</div>
+          <div class="dossier-obj-item"><span>OBJETIVO 03</span>10x mais letalidade</div>
+        </div>
+      </div>
+
+      <div class="dossier-section">
+        <h4>Estrutura &amp; Ideologia</h4>
+        <p>Barkov via a resistência local como indistinta do terrorismo — para ele, "milícias supostamente libertadoras" e Al-Qatala eram a mesma coisa, justificando o uso de força extrema contra qualquer oposição.</p>
+      </div>
+
+      <div class="dossier-section">
+        <h4>Queda &amp; Desmantelamento (2019)</h4>
+        <p>A força operou por 20 anos até a morte de Barkov em 2019, quando foi oficialmente repudiada pela Rússia.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Dossiê de Notícia -->
+  <div class="modal-backdrop" id="newsModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="chip orange" id="modalBadge">NOVO</span>
+          <span class="news-dispatch" id="modalDispatch">DESPACHO</span>
+        </div>
+        <button class="pill" id="closeNewsModal" type="button">Fechar</button>
+      </div>
+      <h3 id="modalTitle" style="margin:14px 0 6px;font-size:26px;font-weight:950;"></h3>
+      <p id="modalSubtitle" style="margin:0 0 14px;font-size:14px;color:var(--muted);"></p>
+      <div style="border-left:3px solid var(--orange);background:#14161d;border-radius:10px;padding:18px;">
+        <div style="font-size:11px;font-family:monospace;color:var(--orange-bright);font-weight:800;margin-bottom:6px;">COMUNICADO PRINCIPAL</div>
+        <p id="modalBody" style="margin:0;font-size:16px;line-height:1.68;color:#fff;"></p>
+      </div>
+      <div class="news-highlights" id="modalHighlights"></div>
+      <div class="news-tags" id="modalTags"></div>
+      <div style="margin-top:14px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);font-size:13px;">
+        <span><strong style="color:var(--orange-bright);">IMPACTO OPERACIONAL:</strong> <span id="modalImpact"></span></span>
+      </div>
+      <p id="modalSummary" style="margin:12px 0 0;font-size:13px;color:var(--muted);"></p>
+    </div>
+  </div>
+
+  <!-- Modal Carrinho -->
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--border);">
+        <div>
+          <div style="font-size:10px;font-family:monospace;color:var(--orange-bright);font-weight:800;letter-spacing:0.12em;">CHECKOUT OPERACIONAL</div>
+          <h3 style="margin:2px 0 0;">Carrinho &amp; Guia de Requisição</h3>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="btn-ghost" id="toggleTutorialBtn" type="button">TUTORIAL DE PAGAMENTO</button>
+          <button class="pill" id="closeCartModal" type="button">Fechar</button>
+        </div>
+      </div>
+
+      <div class="tutorial-box hidden" id="paymentTutorialBox">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:12px;font-family:monospace;color:var(--orange-bright);">COMO PAGAR E RECEBER SEUS ITENS</strong>
+          <button class="pill" id="closeTutorialBtn" type="button">Ocultar</button>
+        </div>
+        <ol class="tutorial-steps">
+          <li><strong>Confira os itens e preencha seus dados:</strong> informe Nome real, Nick do Discord e Nick no jogo.</li>
+          <li><strong>Clique em GERAR COMPRA:</strong> o sistema exibirá a referência e o código BR Code PIX (Copia e Cola).</li>
+          <li><strong>Pague no aplicativo do seu banco:</strong> cole o BR Code na área PIX Copia e Cola e conclua o pagamento.</li>
+          <li><strong>Copie o BR Code e gere a GUIA (PNG):</strong> após copiar, clique em <em>GERAR GUIA (PNG)</em> para baixar a imagem de requisição.</li>
+          <li><strong>Abra um ticket no Discord:</strong> clique em <em>RECEBER PRODUTOS</em> e envie a imagem <strong>GUIA</strong> junto com o <strong>comprovante de pagamento do banco</strong>.</li>
+        </ol>
+      </div>
+
+      <div id="cartItems" style="margin-top:16px;"></div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:12px;margin-top:8px;">
+        <span style="color:var(--muted);font-size:13px;">Total do pedido</span>
+        <strong style="font-size:20px;color:var(--orange-bright);" id="cartTotal">R$ 0,00</strong>
+      </div>
+
+      <div class="checkout-box">
+        <div style="font-size:12px;font-family:monospace;color:var(--orange-bright);font-weight:900;letter-spacing:0.08em;">
+          ETAPA 1 • INFORMAÇÕES OBRIGATÓRIAS DO JOGADOR
+        </div>
+        <div class="checkout-grid">
+          <div>
+            <label class="field-label" for="playerRealName">NOME REAL *</label>
+            <input class="field-input" id="playerRealName" type="text" placeholder="Ex.: João Silva" />
+          </div>
+          <div>
+            <label class="field-label" for="playerDiscord">NICK DO DISCORD *</label>
+            <input class="field-input" id="playerDiscord" type="text" placeholder="Ex.: joao.gc" />
+          </div>
+          <div>
+            <label class="field-label" for="playerIngame">NICK NO JOGO *</label>
+            <input class="field-input" id="playerIngame" type="text" placeholder="Ex.: [GC] Falcão" />
+          </div>
+        </div>
+
+        <div class="step-actions">
+          <button class="btn-orange" id="generatePurchaseBtn" type="button" disabled>GERAR COMPRA</button>
+          <span id="checkoutHint" style="font-size:12px;color:var(--muted);">Adicione itens e preencha os 3 campos para liberar.</span>
+        </div>
+
+        <div class="brcode-box hidden" id="purchaseStepBox">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:12px;font-family:monospace;color:var(--orange-bright);">ETAPA 2 • BR CODE PIX &amp; RESUMO</strong>
+            <span class="chip orange" id="purchaseRefBadge">REF: GC-000000</span>
+          </div>
+          <pre class="brcode-pre" id="brCodeOutput"></pre>
+
+          <div class="step-actions">
+            <button class="btn-orange" id="copyBrCodeBtn" type="button">Copiar BR Code</button>
+            <button class="btn-orange hidden" id="generateGuideBtn" type="button">GERAR GUIA (PNG)</button>
+            <a class="btn-discord-claim hidden" id="claimProductsBtn" href="https://discord.gg/EmfRHtjsZ2" target="_blank" rel="noopener noreferrer">
+              RECEBER PRODUTOS
+            </a>
+          </div>
+
+          <div class="guide-preview-box hidden" id="guidePreviewBox">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <strong style="font-size:11.5px;font-family:monospace;color:var(--orange-bright);">PRÉVIA DA GUIA EM IMAGEM (PNG)</strong>
+              <a class="pill" id="guideDownloadLink" href="#" download="guia-guaraconflict.png">Baixar PNG novamente</a>
+            </div>
+            <img class="guide-preview-img" id="guidePreviewImg" alt="Prévia da Guia de Requisição GUARÁ CONFLICT" />
+          </div>
+
+          <div class="warn-note">
+            <strong>Aviso importante:</strong> A <strong>GUIA</strong> baixada em imagem (<code>.png</code>) <u>não é comprovante de pagamento</u>. Ela serve para o ADM conferir sua requisição e <strong>deve ser enviada em um ticket no Discord junto com o comprovante de pagamento do banco</strong>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <div class="floating-cart-wrap">
+    <div class="floating-cart-tooltip" id="floatingCartSubtotal">Carrinho • R$ 0,00</div>
+    <button class="floating-cart-btn" id="floatingCartBtn" type="button" aria-label="Abrir carrinho de compras" title="Abrir carrinho">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M3 4H5.4L7.6 14.2C7.8 15.1 8.6 15.7 9.5 15.7H17.8C18.7 15.7 19.5 15.1 19.7 14.3L21.4 7.5H6.3" stroke="#09090b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="9.8" cy="19.5" r="1.7" fill="#09090b"/>
+        <circle cx="17.5" cy="19.5" r="1.7" fill="#09090b"/>
+      </svg>
+      <span class="floating-cart-badge" id="floatingCartCount">0</span>
+    </button>
+  </div>
+
+  <script>
+    let selectedSeason = 0;
+    let cart = [];
+    let purchaseState = null;
+    let toastTimer = null;
+
+    /* =====================================================================
+       MOTOR DE ÁUDIO PROCEDURAL ESTILO WARZONE / BATTLEFIELD (Web Audio API)
+       ===================================================================== */
+    const TacticalAudio = {
+      ctx: null,
+      masterGain: null,
+      enabled: true,
+      lastHoverAt: 0,
+
+      init() {
+        try {
+          const saved = localStorage.getItem('gc_tactical_sound');
+          if (saved !== null) this.enabled = saved === '1';
+        } catch (_) {}
+        this.updateUI();
+      },
+
+      ensureContext() {
+        if (!this.enabled) return null;
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          this.ctx = new AudioCtx();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.setValueAtTime(0.85, this.ctx.currentTime);
+          this.masterGain.connect(this.ctx.destination);
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+        return this.ctx;
+      },
+
+      toggle() {
+        this.enabled = !this.enabled;
+        try {
+          localStorage.setItem('gc_tactical_sound', this.enabled ? '1' : '0');
+        } catch (_) {}
+        this.updateUI();
+        if (this.enabled) {
+          this.ensureContext();
+          this.confirm();
+        }
+      },
+
+      updateUI() {
+        const btn = document.getElementById('soundToggleBtn');
+        const label = document.getElementById('soundToggleLabel');
+        const iconOn = document.getElementById('soundIconOn');
+        const iconOff = document.getElementById('soundIconOff');
+        if (!btn) return;
+        btn.classList.toggle('muted', !this.enabled);
+        if (label) label.textContent = this.enabled ? 'SOM ON' : 'SOM OFF';
+        if (iconOn) iconOn.classList.toggle('hidden', !this.enabled);
+        if (iconOff) iconOff.classList.toggle('hidden', this.enabled);
+      },
+
+      // Tick ultra-curto e abafado típico de HUD moderno (Warzone / BF)
+      hover() {
+        const nowMs = performance.now();
+        if (nowMs - this.lastHoverAt < 45) return;
+        this.lastHoverAt = nowMs;
+
+        const ctx = this.ensureContext();
+        if (!ctx || !this.masterGain) return;
+        const t = ctx.currentTime;
+
+        // Pulso senoidal rápido (950Hz -> 620Hz)
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(950, t);
+        osc.frequency.exponentialRampToValueAtTime(620, t + 0.024);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.03, t + 0.003);
+        gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.025);
+        osc.connect(gain);
+        gain.connect(this.masterGain);
+        osc.start(t);
+        osc.stop(t + 0.027);
+
+        // Micro noise burst filtrado em bandpass (~1800Hz, Q=2.5)
+        const bufferSize = Math.floor(ctx.sampleRate * 0.022);
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 2.2);
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1800, t);
+        filter.Q.setValueAtTime(2.5, t);
+        const nGain = ctx.createGain();
+        nGain.gain.setValueAtTime(0.045, t);
+        nGain.gain.exponentialRampToValueAtTime(0.001, t + 0.022);
+        noise.connect(filter);
+        filter.connect(nGain);
+        nGain.connect(this.masterGain);
+        noise.start(t);
+      },
+
+      // Clique tático encorpado (sub-punch 160Hz->55Hz + clique mecânico 1100Hz + micro-transiente)
+      click() {
+        const ctx = this.ensureContext();
+        if (!ctx || !this.masterGain) return;
+        const t = ctx.currentTime;
+
+        // Camada de sub-grave / punch rápido
+        const subOsc = ctx.createOscillator();
+        const subGain = ctx.createGain();
+        subOsc.type = 'sine';
+        subOsc.frequency.setValueAtTime(160, t);
+        subOsc.frequency.exponentialRampToValueAtTime(55, t + 0.06);
+        subGain.gain.setValueAtTime(0.001, t);
+        subGain.gain.linearRampToValueAtTime(0.14, t + 0.004);
+        subGain.gain.exponentialRampToValueAtTime(0.001, t + 0.068);
+        subOsc.connect(subGain);
+        subGain.connect(this.masterGain);
+        subOsc.start(t);
+        subOsc.stop(t + 0.072);
+
+        // Clique mecânico filtrado em bandpass (~1100Hz)
+        const mechSize = Math.floor(ctx.sampleRate * 0.032);
+        const mechBuf = ctx.createBuffer(1, mechSize, ctx.sampleRate);
+        const mechData = mechBuf.getChannelData(0);
+        for (let i = 0; i < mechSize; i++) {
+          mechData[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / mechSize, 1.9);
+        }
+        const mech = ctx.createBufferSource();
+        mech.buffer = mechBuf;
+        const mechFilter = ctx.createBiquadFilter();
+        mechFilter.type = 'bandpass';
+        mechFilter.frequency.setValueAtTime(1100, t);
+        mechFilter.Q.setValueAtTime(1.8, t);
+        const mechGain = ctx.createGain();
+        mechGain.gain.setValueAtTime(0.11, t);
+        mechGain.gain.exponentialRampToValueAtTime(0.001, t + 0.032);
+        mech.connect(mechFilter);
+        mechFilter.connect(mechGain);
+        mechGain.connect(this.masterGain);
+        mech.start(t);
+
+        // Micro-transiente seco de botão metálico sólido
+        const tickOsc = ctx.createOscillator();
+        const tickGain = ctx.createGain();
+        tickOsc.type = 'triangle';
+        tickOsc.frequency.setValueAtTime(2400, t);
+        tickOsc.frequency.exponentialRampToValueAtTime(420, t + 0.012);
+        tickGain.gain.setValueAtTime(0.055, t);
+        tickGain.gain.exponentialRampToValueAtTime(0.001, t + 0.014);
+        tickOsc.connect(tickGain);
+        tickGain.connect(this.masterGain);
+        tickOsc.start(t);
+        tickOsc.stop(t + 0.016);
+      },
+
+      // Confirmação moderna de lobby/compra (duplo chime 520Hz -> 780Hz + harmônico 1040Hz com lowpass)
+      confirm() {
+        const ctx = this.ensureContext();
+        if (!ctx || !this.masterGain) return;
+        const t = ctx.currentTime;
+
+        const lpFilter = ctx.createBiquadFilter();
+        lpFilter.type = 'lowpass';
+        lpFilter.frequency.setValueAtTime(2600, t);
+        lpFilter.Q.setValueAtTime(0.7, t);
+        lpFilter.connect(this.masterGain);
+
+        const playChime = (freq, offset, dur, peak) => {
+          const start = t + offset;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(peak, start + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.0008, start + dur);
+          osc.connect(gain);
+          gain.connect(lpFilter);
+          osc.start(start);
+          osc.stop(start + dur + 0.01);
+        };
+
+        playChime(520, 0, 0.14, 0.085);
+        playChime(780, 0.075, 0.18, 0.075);
+        playChime(1040, 0.085, 0.22, 0.032);
+      },
+
+      // Fechamento / cancelamento estilo BF/Warzone (whoosh lowpass 1200Hz->300Hz + tom 320Hz->140Hz)
+      close() {
+        const ctx = this.ensureContext();
+        if (!ctx || !this.masterGain) return;
+        const t = ctx.currentTime;
+
+        // Whoosh / tick descendente com noise em lowpass
+        const size = Math.floor(ctx.sampleRate * 0.09);
+        const buffer = ctx.createBuffer(1, size, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < size; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / size, 1.5);
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(1200, t);
+        lp.frequency.exponentialRampToValueAtTime(300, t + 0.09);
+        const nGain = ctx.createGain();
+        nGain.gain.setValueAtTime(0.07, t);
+        nGain.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+        noise.connect(lp);
+        lp.connect(nGain);
+        nGain.connect(this.masterGain);
+        noise.start(t);
+
+        // Tom suave descendente (320Hz -> 140Hz)
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(320, t);
+        osc.frequency.exponentialRampToValueAtTime(140, t + 0.09);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.06, t + 0.006);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.092);
+        osc.connect(gain);
+        gain.connect(this.masterGain);
+        osc.start(t);
+        osc.stop(t + 0.095);
+      }
+    };
+
+    function spawnTacticalRipple(x, y) {
+      const ripple = document.createElement('span');
+      ripple.className = 'tactical-ripple';
+      ripple.style.left = `${x}px`;
+      ripple.style.top = `${y}px`;
+      document.body.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 450);
+    }
+
+    function calcSeasonProgress(season) {
+      const now = new Date();
+      const start = new Date(season.startDate + 'T00:00:00');
+      const end = new Date(season.endDate + 'T23:59:59');
+      if (now < start) return { pct: 0, statusText: 'AGUARDANDO INÍCIO', label: '0% • AGUARDANDO INÍCIO', active: false };
+      if (now >= end) return { pct: 100, statusText: 'CONCLUÍDA', label: '100% • CONCLUÍDA', active: false };
+      const pct = Math.max(1, Math.min(99, Math.round(((now - start) / (end - start)) * 100)));
+      return { pct, statusText: 'EM ANDAMENTO', label: `${pct}% • EM ANDAMENTO`, active: true };
+    }
+
+    const SEASONS = [
+      {
+        id: 0,
+        code: 'OP-01 • EGITO',
+        label: 'TEMPORADA 1',
+        name: 'Season One',
+        date: '07/12/26',
+        startDate: '2026-12-07',
+        endDate: '2027-01-07',
+        coords: 'TEATRO: EGITO (30.0444° N, 31.2357° E)',
+        text: 'Uma nova guerra começa no Egito. Não sabemos muito sobre quem iniciou esse conflito, mas seja quem for contratou um grupo militar pesado para combater na região. Nosso objetivo é libertar a região e obter respostas.'
+      },
+      {
+        id: 1,
+        code: 'OP-02 • LITORAL',
+        label: 'TEMPORADA 2',
+        name: 'Beach war',
+        date: '07/01/27',
+        startDate: '2027-01-07',
+        endDate: '2027-02-07',
+        coords: 'TEATRO: LITORAL (EM BREVE)',
+        text: 'EM BREVE'
+      },
+      {
+        id: 2,
+        code: 'OP-03 • FRONTEIRA',
+        label: 'TEMPORADA 3',
+        name: 'Leste Europeu',
+        date: '07/02/27',
+        startDate: '2027-02-07',
+        endDate: '2027-03-07',
+        coords: 'TEATRO: LESTE EUROPEU (EM BREVE)',
+        text: 'EM BREVE'
+      }
+    ];
+
+    const NEWS = [
+      {
+        dispatch: 'DESPACHO // GC-003',
+        priority: 'EM DESENVOLVIMENTO',
+        tag: 'MOD PRÓPRIO',
+        date: '23/12/2026',
+        title: 'Mod de Telemetria & Estatísticas no Discord em desenvolvimento',
+        subtitle: 'Monitoramento automático de todos os jogadores com envio de relatórios de combate ao servidor Discord.',
+        summary: 'O GUARÁ CONFLICT está desenvolvendo um mod próprio para rastrear acertos e erros de tiro, precisão e abates de inimigos, publicando tudo no Discord.',
+        impact: 'Relatórios automáticos por jogador, esquadrão e operação no Discord',
+        highlights: [
+          { label: 'BALÍSTICA', value: 'Acertos, erros de tiro e % de precisão' },
+          { label: 'COMBATE', value: 'Contagem de abates por inimigo e arma' },
+          { label: 'DISCORD', value: 'Webhook com ranking e resumo pós-missão' }
+        ],
+        tags: ['MOD', 'DISCORD', 'ESTATÍSTICAS', 'TELEMETRIA'],
+        body: 'Estamos desenvolvendo um mod proprietário para o GUARÁ CONFLICT que vai analisar o desempenho de todos os jogadores em tempo real e enviar as estatísticas completas direto para o Discord — incluindo acertos e erros de tiro, taxa de precisão, quantidade de abates de inimigos e relatórios consolidados por operação.'
+      },
+      {
+        dispatch: 'DESPACHO // GC-001',
+        priority: 'PRIORIDADE ALTA',
+        tag: 'NOVO',
+        date: '22/12/2026',
+        title: 'Nova Loja Oficial GUARÁ CONFLICT no ar',
+        subtitle: 'Portal de apoio operacional, benefícios VIP e emissão instantânea de guia PIX.',
+        summary: 'VIPs, patches RHS/GRS, camiseta oficial e guia PIX já estão integrados ao carrinho da comunidade com confirmação rápida.',
+        impact: 'Acesso imediato aos 5 níveis VIP, patches táticos e checkout PIX',
+        highlights: [
+          { label: 'VIP', value: '5 níveis configurados para a comunidade' },
+          { label: 'MERCH', value: 'Patches RHS/GRS e camiseta oficial' },
+          { label: 'PAGAMENTO', value: 'Guia PIX em PNG no carrinho' }
+        ],
+        tags: ['LOJA', 'PIX', 'VIP', 'PATCHES'],
+        body: 'A loja oficial do GUARÁ CONFLICT está ativa para o servidor PVE - Brasileiro com geração de Guia PIX em imagem PNG no carrinho. Garanta seu nível VIP, patches RHS/GRS e camiseta personalizada para apoiar a infraestrutura e as próximas temporadas.'
+      },
+      {
+        dispatch: 'DESPACHO // GC-002',
+        priority: 'ESTABILIDADE',
+        tag: 'ATUALIZAÇÃO',
+        date: '20/12/2026',
+        title: 'Rotação de MODs e ajustes de estabilidade',
+        subtitle: 'Revisão de pacotes, inventário e telemetria para operações de longa duração.',
+        summary: 'Confira a LISTA MOD para acompanhar os pacotes adicionados, atualizados, removidos e em fase de testes no teatro operacional.',
+        impact: 'Menor latência em comboios e sincronia refinada de inventário',
+        highlights: [
+          { label: 'ADICIONADOS', value: 'RHS-StatusQuo e WCS_AH-6M' },
+          { label: 'INVENTÁRIO', value: 'Ajustes no sistema de inventário' },
+          { label: 'TESTES', value: 'Pacote HUD Operacional em avaliação' }
+        ],
+        tags: ['MODS', 'SERVIDOR', 'PVE', 'TELEMETRIA'],
+        body: 'Atualizamos os pacotes do servidor para melhorar a estabilidade em áreas de combate intenso e preparar os próximos recursos de telemetria.'
+      }
+    ];
+
+    const VIPS = [
+      {
+        level: 1,
+        badge: 'MERCENÁRIO',
+        name: 'VIP Nível 1',
+        price: 25,
+        perks: ['1 PATCH VIP', 'PATENTE SARGENTO', 'NICK HOLOGRAFICO (DISCORD)']
+      },
+      {
+        level: 2,
+        badge: 'ESPECIALISTA',
+        name: 'VIP Nível 2',
+        price: 50,
+        perks: ['2 PATCH VIP', 'BUNKER COMAND (DISCORD)', 'NICK HOLOGRAFICO (DISCORD)', 'PATENTE CAPITÃO']
+      },
+      {
+        level: 3,
+        badge: 'GUARDIÃO',
+        name: 'VIP Nível 3',
+        price: 75,
+        perks: [
+          '3 PATCH VIP',
+          'BUNKER COMAND (DISCORD)',
+          'BUNKER COMAND (SERVER)',
+          'NICK HOLOGRAFICO (DISCORD)',
+          '1 CAMISETA PERSONALIZADA OU UMA BANDEIRA',
+          'PATENTE MAJOR'
+        ]
+      },
+      {
+        level: 4,
+        badge: 'LEGIONÁRIO',
+        name: 'VIP Nível 4',
+        price: 100,
+        perks: [
+          '3 PATCH VIP',
+          'BUNKER COMAND (DISCORD)',
+          'BUNKER COMAND (SERVER)',
+          'NICK HOLOGRAFICO (DISCORD)',
+          'CAMISETA PERSONALIZADA',
+          'VOTAÇÃO VIP',
+          'TATUAGEM PERSONALIZADA',
+          'SORTEIOS VIP',
+          'PATENTE CORONEL'
+        ]
+      },
+      {
+        level: 5,
+        badge: 'GUARÁ WOLF',
+        name: 'VIP Nível 5',
+        price: 130,
+        perks: [
+          '4 PATCH VIP',
+          'BUNKER COMAND (DISCORD)',
+          'BUNKER COMAND (SERVER)',
+          'NICK HOLOGRAFICO (DISCORD)',
+          'VOTAÇÃO VIP',
+          'SORTEIOS VIP',
+          'TATUAGEM PERSONALIZADA',
+          'BANDEIRA MOVEL PERSONALIZADA',
+          'CAMISETA PERSONALIZADA',
+          'PATENTE GENERAL'
+        ]
+      }
+    ];
+
+    const PATCHES = [
+      { kind: 'rhs', name: 'Patch RHS', price: 15, desc: 'Patch oficial RHS da comunidade GUARÁ CONFLICT.' },
+      { kind: 'grs', name: 'Patch GRS', price: 15, desc: 'Patch oficial GRS da comunidade GUARÁ CONFLICT.' }
+    ];
+
+    const MODS = {
+      ADICIONADOS: {
+        color: '#4ade80',
+        items: [
+          'ACM A-10 Black Viper',
+          'ACM BMP-3',
+          'ACM NIGHTSTALKER PACK'
+        ]
+      },
+      ATUALIZADOS: {
+        color: '#facc15',
+        items: [
+          'GRS - Modular Vests & Rigs',
+          'RHS - Content Pack 1',
+          'RHS - Content Pack 2',
+          'RHS - Status Quo'
+        ]
+      },
+      REMOVIDOS: {
+        color: '#f87171',
+        items: [
+          { name: 'ACM HH-60W Jolly Green II', date: '25/12/2026' },
+          { name: 'ACM MH-6J', date: '25/12/2026' },
+          { name: 'ACM VT-22 NightRunner', date: '25/12/2026' },
+          { name: 'Driftusy F-35', date: '25/12/2026' },
+          { name: 'WCS BMP-3', date: '25/12/2026' }
+        ]
+      },
+      'EM TESTE': { color: '#c084fc', items: [] }
+    };
+
+    function getSeasonVectorSvg(seasonId, isActive, size = 46) {
+      const stroke = isActive ? '#fb923c' : '#a1a1aa';
+      const accent = isActive ? '#fde047' : '#71717a';
+      const fill = isActive ? 'rgba(249,115,22,0.22)' : 'rgba(255,255,255,0.04)';
+
+      if (seasonId === 0) {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="26" stroke="${stroke}" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.7"/>
+          <polygon points="32,12 53,45 11,45" fill="${fill}" stroke="${stroke}" stroke-width="2.3" stroke-linejoin="round"/>
+          <line x1="32" y1="12" x2="32" y2="45" stroke="${accent}" stroke-width="1.5"/>
+          <circle cx="32" cy="33" r="6" stroke="${accent}" stroke-width="1.8"/>
+          <line x1="21" y1="33" x2="26" y2="33" stroke="${accent}" stroke-width="1.6"/>
+          <line x1="38" y1="33" x2="43" y2="33" stroke="${accent}" stroke-width="1.6"/>
+          <line x1="7" y1="50" x2="57" y2="50" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/>
+        </svg>`;
+      }
+
+      if (seasonId === 1) {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="17" r="5" stroke="${stroke}" stroke-width="2.2"/>
+          <line x1="32" y1="22" x2="32" y2="45" stroke="${stroke}" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="23" y1="27" x2="41" y2="27" stroke="${accent}" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M16 36C16 45.5 23 51 32 51C41 51 48 45.5 48 36" stroke="${stroke}" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M10 55C15 52.5 19 52.5 24 55C29 57.5 35 57.5 40 55C45 52.5 49 52.5 54 55" stroke="${accent}" stroke-width="2" stroke-linecap="round"/>
+        </svg>`;
+      }
+
+      return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 7L51 15V32C51 45 42.5 53.5 32 58C21.5 53.5 13 45 13 32V15L32 7Z" fill="${fill}" stroke="${stroke}" stroke-width="2.2"/>
+        <polygon points="32,16 36.2,25.6 46.6,26.6 38.7,33.4 41.1,43.6 32,38.1 22.9,43.6 25.3,33.4 17.4,26.6 27.8,25.6" fill="${accent}" fill-opacity="0.22" stroke="${accent}" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>`;
+    }
+
+    function getModCategoryMeta(categoryKey) {
+      if (categoryKey === 'ADICIONADOS') {
+        return { badge: 'ADICIONADO', icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5V19M5 12H19" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round"/></svg>` };
+      }
+      if (categoryKey === 'ATUALIZADOS') {
+        return { badge: 'ATUALIZADO', icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12A8 8 0 0 1 6.3 17.6M4 12A8 8 0 0 1 17.7 6.4" stroke="#facc15" stroke-width="2.2" stroke-linecap="round"/><path d="M17 4V7H20M7 20V17H4" stroke="#facc15" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>` };
+      }
+      if (categoryKey === 'REMOVIDOS') {
+        return { badge: 'REMOVIDO', icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/></svg>` };
+      }
+      return { badge: 'EM TESTE', icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="7" stroke="#c084fc" stroke-width="2"/><circle cx="12" cy="12" r="2.2" fill="#c084fc"/></svg>` };
+    }
+
+    function getItemVectorSvg(name, size = 56) {
+      const lower = String(name || '').toLowerCase();
+      if (lower.includes('rhs')) {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M32 6L54 15V33C54 46.5 44.5 55.2 32 59C19.5 55.2 10 46.5 10 33V15L32 6Z" fill="rgba(249,115,22,0.16)" stroke="#fb923c" stroke-width="2.5"/>
+          <path d="M32 14L46 20V32.5C46 41.5 40 47.6 32 50.8C24 47.6 18 41.5 18 32.5V20L32 14Z" stroke="#f97316" stroke-width="1.6" stroke-dasharray="3 2"/>
+          <text x="32" y="37" text-anchor="middle" fill="#fff7ed" font-family="ui-monospace,monospace" font-size="13" font-weight="900">RHS</text>
+        </svg>`;
+      }
+      if (lower.includes('grs')) {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <polygon points="32,6 55,19 55,45 32,58 9,45 9,19" fill="rgba(249,115,22,0.16)" stroke="#fb923c" stroke-width="2.5"/>
+          <circle cx="32" cy="32" r="14" stroke="#f97316" stroke-width="1.6"/>
+          <text x="32" y="37" text-anchor="middle" fill="#fff7ed" font-family="ui-monospace,monospace" font-size="13" font-weight="900">GRS</text>
+        </svg>`;
+      }
+      if (lower.includes('camiseta')) {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M21 12L26 16H38L43 12L56 20L50 30L44 27V53H20V27L14 30L8 20L21 12Z" fill="rgba(249,115,22,0.16)" stroke="#fb923c" stroke-width="2.3" stroke-linejoin="round"/>
+          <path d="M26 32L32 26L38 32L32 44L26 32Z" fill="#f97316" fill-opacity="0.45" stroke="#ffedd5" stroke-width="1.6"/>
+        </svg>`;
+      }
+      const match = lower.match(/nível\s*(\d)/);
+      const lvl = match ? match[1] : '1';
+      return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 7L51 16V33C51 45.2 43 53.6 32 58C21 53.6 13 45.2 13 33V16L32 7Z" fill="rgba(249,115,22,0.18)" stroke="#fb923c" stroke-width="2.4"/>
+        <path d="M22 24L32 18L42 24" stroke="#fde047" stroke-width="2.2" stroke-linecap="round"/>
+        <text x="32" y="42" text-anchor="middle" fill="#fff7ed" font-family="ui-monospace,monospace" font-size="16" font-weight="900">V${lvl}</text>
+      </svg>`;
+    }
+
+    function getVipPerkMeta(perkText) {
+      const upper = String(perkText || '').toUpperCase();
+      const isRank = /PATENTE|SARGENTO|CAPIT[ÃA]O|MAJOR|CORONEL|GENERAL/.test(upper);
+      if (isRank) return 'rank';
+
+      const isAccess = /BUNKER COMAND|NICK HOLOGRAFICO|DISCORD|SERVER/.test(upper);
+      if (isAccess) return 'access';
+
+      return 'items';
+    }
+
+    function categorizeVipPerks(perks) {
+      const groups = { rank: [], access: [], items: [] };
+      (perks || []).forEach(perk => {
+        const bucket = getVipPerkMeta(perk);
+        groups[bucket].push(perk);
+      });
+      return groups;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBox');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function getPlayerInfo() {
+      return {
+        realName: (document.getElementById('playerRealName')?.value || '').trim(),
+        discord: (document.getElementById('playerDiscord')?.value || '').trim(),
+        ingame: (document.getElementById('playerIngame')?.value || '').trim()
+      };
+    }
+
+    function syncPurchaseButton() {
+      const info = getPlayerInfo();
+      const valid = cart.length > 0 && info.realName && info.discord && info.ingame;
+      const btn = document.getElementById('generatePurchaseBtn');
+      const hint = document.getElementById('checkoutHint');
+      if (btn) btn.disabled = !valid;
+      if (hint) {
+        if (!cart.length) hint.textContent = 'Adicione itens ao carrinho para continuar.';
+        else if (!valid) hint.textContent = 'Preencha Nome real, Nick do Discord e Nick no jogo.';
+        else hint.textContent = 'Dados completos. Pronto para gerar a compra.';
+      }
+    }
+
+    function resetCheckoutSteps() {
+      purchaseState = null;
+      ['purchaseStepBox', 'generateGuideBtn', 'claimProductsBtn', 'guidePreviewBox'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      syncPurchaseButton();
+    }
+
+    function openNews(i) {
+      const n = NEWS[i];
+      if (!n) return;
+      document.getElementById('modalBadge').textContent = `${n.tag} • ${n.date}`;
+      document.getElementById('modalDispatch').textContent = n.dispatch;
+      document.getElementById('modalTitle').textContent = n.title;
+      document.getElementById('modalSubtitle').textContent = n.subtitle;
+      document.getElementById('modalBody').textContent = n.body;
+      document.getElementById('modalImpact').textContent = n.impact;
+      document.getElementById('modalSummary').textContent = `Resumo: ${n.summary}`;
+      document.getElementById('modalHighlights').innerHTML = (n.highlights || []).map(h => `
+        <div class="news-highlight-item"><strong>${escapeHtml(h.label)}</strong><span>${escapeHtml(h.value)}</span></div>
+      `).join('');
+      document.getElementById('modalTags').innerHTML = (n.tags || []).map(t => `<span class="news-tag">#${escapeHtml(t)}</span>`).join('');
+      document.getElementById('newsModal').classList.add('open');
+    }
+
+    function renderSeasons() {
+      const hud = document.getElementById('hudSeasons');
+      const strips = document.getElementById('seasonStrips');
+      if (!hud || !strips) return;
+
+      hud.innerHTML = SEASONS.map(s => {
+        const prog = calcSeasonProgress(s);
+        const isSelected = s.id === selectedSeason;
+        return `
+          <div class="hud-card ${isSelected ? 'active' : ''}" onclick="selectSeason(${s.id})">
+            <div class="hud-card-top">
+              <span class="chip ${prog.active ? 'orange' : ''}">${s.date}</span>
+              <span class="status-badge ${prog.active ? 'active' : ''}">${prog.statusText}</span>
+            </div>
+            <div class="diamond-wrap">
+              ${prog.active ? '<div class="radar-ring"></div>' : ''}
+              <div class="season-vector-badge">${getSeasonVectorSvg(s.id, prog.active || isSelected, 48)}</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:11px;font-family:monospace;color:${prog.active ? 'var(--orange-bright)' : 'var(--muted)'};">${s.code}</div>
+              <div style="font-size:19px;font-weight:900;margin-top:3px;color:#fff;">${s.label}</div>
+              <div style="font-size:12px;color:#e4e4e7;margin-top:2px;">${s.name} • ${prog.statusText}</div>
+            </div>
+            <div class="meter-meta"><span>ANDAMENTO</span><span>${prog.pct}%</span></div>
+            <div class="meter"><div style="width:${prog.pct}%"></div></div>
+          </div>
+        `;
+      }).join('');
+
+      strips.innerHTML = SEASONS.map(s => {
+        const prog = calcSeasonProgress(s);
+        const isSelected = s.id === selectedSeason;
+        const num = String(s.id + 1).padStart(2, '0');
+        const opShort = s.code.split('•')[0].trim();
+        const centerHtml = prog.active
+          ? `<p class="strip-briefing">${escapeHtml(s.text)}</p>`
+          : `<p class="strip-briefing" style="color:var(--orange-bright);font-weight:800;letter-spacing:0.14em;">EM BREVE</p>`;
+        return `
+          <article class="strip ${prog.active ? 'active' : ''}" onclick="selectSeason(${s.id})">
+            <span class="strip-watermark">${num}</span>
+            <div class="strip-left">
+              <div class="strip-left-head">
+                <div class="strip-vector-box">${getSeasonVectorSvg(s.id, prog.active || isSelected, 36)}</div>
+                <div>
+                  <span class="strip-op-pill">${opShort} • ${s.date}</span>
+                  <div class="strip-label">${s.label}</div>
+                </div>
+              </div>
+              <div class="strip-name">${escapeHtml(s.name)}</div>
+            </div>
+            <div class="strip-center">${centerHtml}</div>
+            <div class="strip-right">
+              <span class="status-badge ${prog.active ? 'active' : ''}">${prog.statusText}</span>
+              <div style="width:100%;">
+                <div class="strip-progress-label">${prog.label}</div>
+                <div class="strip-meter"><div style="width:${prog.pct}%"></div></div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const cur = SEASONS[selectedSeason] || SEASONS[0];
+      const curProg = calcSeasonProgress(cur);
+      document.getElementById('hudCoords').textContent = cur.coords;
+      document.getElementById('hudOpStatus').textContent = `${cur.code} • ${curProg.statusText}`;
+    }
+
+    function selectSeason(id) {
+      selectedSeason = id;
+      renderSeasons();
+    }
+
+    function renderStore() {
+      const shirtBox = document.getElementById('shirtVectorBox');
+      if (shirtBox) shirtBox.innerHTML = getItemVectorSvg('Camiseta Personalizada GUARÁ CONFLICT', 66);
+
+      document.getElementById('heroNotices').innerHTML = NEWS.slice(0, 2).map((n, i) => `
+        <div class="notice-item" onclick="openNews(${i})">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--orange-bright);font-family:ui-monospace,monospace;">
+            <strong>${escapeHtml(n.tag)} • ${escapeHtml(n.dispatch)}</strong><span>${escapeHtml(n.date)}</span>
+          </div>
+          <div class="notice-item-title">${escapeHtml(n.title)}</div>
+          <div class="notice-item-sub">${escapeHtml(n.summary)}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('newsGrid').innerHTML = NEWS.map((n, i) => `
+        <article class="news-card" onclick="openNews(${i})">
+          <div>
+            <div class="news-card-head">
+              <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+                <span class="chip orange">${escapeHtml(n.tag)}</span>
+                <span class="news-dispatch">${escapeHtml(n.dispatch)}</span>
+              </div>
+              <span>${escapeHtml(n.date)}</span>
+            </div>
+            <h3 class="news-title">${escapeHtml(n.title)}</h3>
+            <p class="news-copy">${escapeHtml(n.summary)}</p>
+          </div>
+          <div class="news-card-foot">
+            <div class="news-impact-inline"><strong>IMPACTO:</strong> ${escapeHtml(n.impact)}</div>
+            <button class="news-link-btn" type="button" onclick="event.stopPropagation();openNews(${i});">Abrir dossiê →</button>
+          </div>
+        </article>
+      `).join('');
+
+      document.getElementById('vipGrid').innerHTML = VIPS.map(v => {
+        const cartLabel = `${v.name} — ${v.badge}`;
+        const seenPerks = new Set();
+        const uniquePerks = (v.perks || []).filter(perk => {
+          const normalized = String(perk || '').trim().toLowerCase();
+          if (!normalized || seenPerks.has(normalized)) return false;
+          seenPerks.add(normalized);
+          return true;
+        });
+
+        const grouped = categorizeVipPerks(uniquePerks);
+        const mainRank = grouped.rank[0] || 'PATENTE VIP';
+        const mainRankNormalized = String(mainRank).trim().toLowerCase();
+
+        const renderGroup = (title, list) => {
+          const filteredList = (list || []).filter(item => {
+            const norm = String(item || '').trim().toLowerCase();
+            return norm && norm !== mainRankNormalized;
+          });
+          if (!filteredList.length) return '';
+          return `
+            <div class="vip-group">
+              <div class="vip-group-title">${title}</div>
+              <ul class="vip-group-list">
+                ${filteredList.map(p => `<li>${escapeHtml(p)}</li>`).join('')}
+              </ul>
+            </div>
+          `;
+        };
+
+        return `
+        <div class="card vip-card">
+          <div class="vip-card-top">
+            <div class="store-vector-box">${getItemVectorSvg(v.name, 76)}</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <span class="chip orange">${escapeHtml(v.badge)}</span>
+              <span style="font-family:ui-monospace,monospace;font-size:10px;color:var(--muted);">NÍVEL ${v.level}</span>
+            </div>
+            <h3 style="margin:0 0 10px;font-size:18px;font-weight:900;">${escapeHtml(v.name)}</h3>
+            <div class="vip-rank-banner">
+              <span class="vip-rank-label">PATENTE</span>
+              <span class="vip-rank-value">${escapeHtml(mainRank.replace(/^PATENTE\s+/i, ''))}</span>
+            </div>
+            <div class="vip-groups">
+              ${renderGroup('Acesso / Discord', grouped.access)}
+              ${renderGroup('Itens & Exclusivos', grouped.items)}
+            </div>
+          </div>
+          <div class="vip-card-footer">
+            <div style="font-size:21px;font-weight:900;margin-bottom:10px;">R$ ${v.price.toFixed(2).replace('.', ',')}</div>
+            <button class="btn-orange" style="width:100%;" type="button" onclick="addToCart('${cartLabel.replace(/'/g, '&#39;')}',${v.price})">Adicionar</button>
+          </div>
+        </div>
+      `;
+      }).join('');
+
+      document.getElementById('patchGrid').innerHTML = PATCHES.map(p => `
+        <div class="card">
+          <div style="display:flex;gap:14px;align-items:center;">
+            <div class="cart-vector-thumb" style="width:74px;height:74px;">${getItemVectorSvg(p.name, 58)}</div>
+            <div>
+              <h3 style="margin:0 0 6px;">${escapeHtml(p.name)}</h3>
+              <p style="margin:0;color:var(--muted);">${escapeHtml(p.desc)}</p>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:20px;">R$ ${p.price.toFixed(2).replace('.', ',')}</strong>
+            <button class="btn-orange" type="button" onclick="addToCart('${p.name.replace(/'/g, '&#39;')}',${p.price})">Adicionar</button>
+          </div>
+        </div>
+      `).join('');
+
+      renderMods('');
+    }
+
+    function renderMods(q) {
+      const term = (q || '').trim().toLowerCase();
+      document.getElementById('modCols').innerHTML = Object.entries(MODS).map(([k, cfg]) => {
+        const list = cfg.items
+          .map(item => typeof item === 'string' ? { name: item, date: '' } : item)
+          .filter(x => x.name.toLowerCase().includes(term) || (x.date && x.date.toLowerCase().includes(term)))
+          .sort((a, b) => a.name.localeCompare(b.name, 'pt-BR', { sensitivity: 'base' }));
+        const meta = getModCategoryMeta(k);
+        const countLabel = `${list.length} ${list.length === 1 ? 'ADDON' : 'ADDONS'}`;
+        return `
+          <div class="mod-box" style="--mod-color:${cfg.color};">
+            <div class="mod-top-bar"></div>
+            <div class="mod-head">
+              <div class="mod-head-left">
+                <div class="mod-icon-box">${meta.icon}</div>
+                <span class="mod-tag" style="background:${cfg.color}22;color:${cfg.color};border:1px solid ${cfg.color}66;">${k}</span>
+              </div>
+              <span class="mod-count">${countLabel}</span>
+            </div>
+            <ul class="mod-list">
+              ${list.map(i => `
+                <li class="mod-item">
+                  <div class="mod-item-main">
+                    <span class="mod-item-name">${escapeHtml(i.name)}</span>
+                    <span class="mod-status-pill" style="color:${cfg.color};background:${cfg.color}18;border-color:${cfg.color}55;">${meta.badge}${i.date ? ` • ${escapeHtml(i.date)}` : ''}</span>
+                  </div>
+                  <button class="mod-copy-btn" type="button" onclick="copyModName('${escapeHtml(i.name).replace(/'/g, '&#39;')}')">Copiar</button>
+                </li>
+              `).join('') || '<li class="mod-empty">Nenhum mod encontrado para o filtro.</li>'}
+            </ul>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function copyModName(name) {
+      copyTextFallback(name);
+      TacticalAudio.confirm();
+      showToast(`Mod copiado: ${name}`);
+    }
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function downloadModListPng() {
+      const entries = Object.entries(MODS).map(([k, cfg]) => ({
+        key: k,
+        color: cfg.color,
+        items: cfg.items
+          .map(item => typeof item === 'string' ? { name: item, date: '' } : item)
+          .sort((a, b) => a.name.localeCompare(b.name, 'pt-BR', { sensitivity: 'base' }))
+      }));
+
+      const width = 1200;
+      const paddingX = 56;
+      const colGap = 24;
+      const colWidth = (width - paddingX * 2 - colGap) / 2;
+      const itemHeight = 46;
+      const cardHeaderH = 68;
+      const cardBottomPad = 24;
+
+      const row1Max = Math.max(entries[0]?.items.length || 1, entries[1]?.items.length || 1);
+      const row2Max = Math.max(entries[2]?.items.length || 1, entries[3]?.items.length || 1);
+      const row1H = cardHeaderH + row1Max * itemHeight + cardBottomPad;
+      const row2H = cardHeaderH + row2Max * itemHeight + cardBottomPad;
+      const headerAreaH = 190;
+      const footerAreaH = 74;
+      const height = headerAreaH + row1H + 26 + row2H + footerAreaH;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+
+      const bgGrad = ctx.createLinearGradient(0, 0, width, height);
+      bgGrad.addColorStop(0, '#140c07');
+      bgGrad.addColorStop(0.5, '#0b0c10');
+      bgGrad.addColorStop(1, '#070709');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, width, height);
+
+      roundRectPath(ctx, 24, 24, width - 48, height - 48, 24);
+      ctx.strokeStyle = 'rgba(251, 146, 60, 0.55)';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      roundRectPath(ctx, paddingX, 52, width - paddingX * 2, 112, 18);
+      ctx.fillStyle = 'rgba(249, 115, 22, 0.14)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(251, 146, 60, 0.45)';
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      roundRectPath(ctx, paddingX + 24, 74, 68, 68, 14);
+      ctx.fillStyle = '#f97316';
+      ctx.fill();
+      ctx.fillStyle = '#09090b';
+      ctx.font = '900 32px Inter, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('GC', paddingX + 58, 109);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#fb923c';
+      ctx.font = '800 15px ui-monospace, monospace';
+      ctx.fillText('MANIFESTO DO SERVIDOR • ORDEM ALFABÉTICA', paddingX + 114, 92);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '950 32px Inter, system-ui, sans-serif';
+      ctx.fillText('GUARÁ CONFLICT — LISTA MOD', paddingX + 114, 128);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#d4d4d8';
+      ctx.font = '700 16px ui-monospace, monospace';
+      ctx.fillText(`ATUALIZADO: ${new Date().toLocaleDateString('pt-BR')}`, width - paddingX - 24, 128);
+      ctx.textAlign = 'left';
+
+      const positions = [
+        { x: paddingX, y: headerAreaH, h: row1H },
+        { x: paddingX + colWidth + colGap, y: headerAreaH, h: row1H },
+        { x: paddingX, y: headerAreaH + row1H + 26, h: row2H },
+        { x: paddingX + colWidth + colGap, y: headerAreaH + row1H + 26, h: row2H }
+      ];
+
+      entries.forEach((cat, idx) => {
+        const pos = positions[idx];
+        if (!pos) return;
+
+        roundRectPath(ctx, pos.x, pos.y, colWidth, pos.h, 16);
+        ctx.fillStyle = '#11131a';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = cat.color;
+        roundRectPath(ctx, pos.x + 1, pos.y + 1, colWidth - 2, 6, 4);
+        ctx.fill();
+
+        ctx.fillStyle = cat.color;
+        ctx.font = '900 18px Inter, system-ui, sans-serif';
+        ctx.fillText(cat.key, pos.x + 22, pos.y + 38);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#a1a1aa';
+        ctx.font = '800 14px ui-monospace, monospace';
+        ctx.fillText(`${cat.items.length} ${cat.items.length === 1 ? 'ADDON' : 'ADDONS'}`, pos.x + colWidth - 22, pos.y + 38);
+        ctx.textAlign = 'left';
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+        ctx.beginPath();
+        ctx.moveTo(pos.x + 20, pos.y + 54);
+        ctx.lineTo(pos.x + colWidth - 20, pos.y + 54);
+        ctx.stroke();
+
+        let itemY = pos.y + cardHeaderH + 14;
+        if (!cat.items.length) {
+          ctx.fillStyle = '#71717a';
+          ctx.font = '600 16px Inter, system-ui, sans-serif';
+          ctx.fillText('Nenhum mod listado', pos.x + 22, itemY);
+        } else {
+          cat.items.forEach(item => {
+            roundRectPath(ctx, pos.x + 18, itemY - 22, colWidth - 36, 36, 9);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            ctx.fillStyle = cat.color;
+            ctx.beginPath();
+            ctx.arc(pos.x + 34, itemY - 4, 4, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#f4f4f5';
+            ctx.font = '700 16px Inter, system-ui, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText(item.name, pos.x + 48, itemY + 1);
+
+            if (item.date) {
+              ctx.textAlign = 'right';
+              ctx.fillStyle = cat.color;
+              ctx.font = '700 13px ui-monospace, monospace';
+              ctx.fillText(item.date, pos.x + colWidth - 30, itemY + 1);
+              ctx.textAlign = 'left';
+            }
+            itemY += itemHeight;
+          });
+        }
+      });
+
+      ctx.fillStyle = '#71717a';
+      ctx.font = '700 14px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('GUARÁ CONFLICT • SERVIDOR PVE BRASILEIRO • DISCORD.GG/EmfRHtjsZ2', width / 2, height - 38);
+
+      const dataUrl = canvas.toDataURL('image/png');
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = 'lista-mod-guara-conflict.png';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('Imagem da lista de mods baixada!');
+    }
+
+    function addToCart(name, price) {
+      const found = cart.find(i => i.name === name);
+      if (found) found.qty += 1; else cart.push({ name, price, qty: 1 });
+      resetCheckoutSteps();
+      updateCartUI();
+      TacticalAudio.confirm();
+      showToast(`${name} adicionado ao carrinho.`);
+    }
+
+    function changeQty(index, delta) {
+      const item = cart[index];
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart.splice(index, 1);
+        TacticalAudio.close();
+      }
+      resetCheckoutSteps();
+      updateCartUI();
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      resetCheckoutSteps();
+      updateCartUI();
+      TacticalAudio.close();
+    }
+
+    function changeQty(index, delta) {
+      const item = cart[index];
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart.splice(index, 1);
+      resetCheckoutSteps();
+      updateCartUI();
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      resetCheckoutSteps();
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((a, b) => a + b.qty, 0);
+      const totalPrice = cart.reduce((a, b) => a + b.qty * b.price, 0);
+      const formattedTotal = `R$ ${totalPrice.toFixed(2).replace('.', ',')}`;
+      document.getElementById('cartCount').textContent = totalQty;
+      const floatingCount = document.getElementById('floatingCartCount');
+      const floatingSubtotal = document.getElementById('floatingCartSubtotal');
+      if (floatingCount) floatingCount.textContent = totalQty;
+      if (floatingSubtotal) floatingSubtotal.textContent = `Carrinho • ${formattedTotal}`;
+      document.getElementById('cartTotal').textContent = formattedTotal;
+
+      document.getElementById('cartItems').innerHTML = cart.length
+        ? cart.map((item, idx) => `
+            <div class="cart-item-card">
+              <div class="cart-item-left">
+                <div class="cart-vector-thumb">${getItemVectorSvg(item.name, 42)}</div>
+                <div>
+                  <div style="font-weight:900;font-size:15px;">${escapeHtml(item.name)}</div>
+                  <div style="font-size:12px;color:var(--muted);">Unitário: R$ ${item.price.toFixed(2).replace('.', ',')}</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                <div class="qty-controls">
+                  <button class="qty-btn" type="button" onclick="changeQty(${idx}, -1)">−</button>
+                  <span style="min-width:22px;text-align:center;font-weight:800;">${item.qty}</span>
+                  <button class="qty-btn" type="button" onclick="changeQty(${idx}, 1)">+</button>
+                </div>
+                <strong style="min-width:86px;text-align:right;">R$ ${(item.qty * item.price).toFixed(2).replace('.', ',')}</strong>
+                <button class="btn-ghost" type="button" onclick="removeItem(${idx})">Remover</button>
+              </div>
+            </div>
+          `).join('')
+        : '<p style="color:var(--muted);">Seu carrinho está vazio.</p>';
+
+      syncPurchaseButton();
+    }
+
+    function generateGuidePng() {
+      if (!purchaseState) return;
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080;
+      canvas.height = 1380;
+      const ctx = canvas.getContext('2d');
+
+      const bgGrad = ctx.createLinearGradient(0, 0, 1080, 1380);
+      bgGrad.addColorStop(0, '#140c07');
+      bgGrad.addColorStop(0.5, '#0b0c10');
+      bgGrad.addColorStop(1, '#070709');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, 1080, 1380);
+
+      roundRectPath(ctx, 36, 36, 1008, 1308, 28);
+      ctx.strokeStyle = 'rgba(251, 146, 60, 0.72)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      roundRectPath(ctx, 76, 76, 928, 140, 20);
+      ctx.fillStyle = 'rgba(249, 115, 22, 0.14)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(251, 146, 60, 0.45)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      roundRectPath(ctx, 106, 104, 84, 84, 16);
+      ctx.fillStyle = '#f97316';
+      ctx.fill();
+      ctx.fillStyle = '#09090b';
+      ctx.font = '900 38px Inter, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('GC', 148, 146);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#fb923c';
+      ctx.font = '800 18px ui-monospace, monospace';
+      ctx.fillText('GUIA DE REQUISIÇÃO • SERVIDOR PVE BRASILEIRO', 216, 122);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '950 40px Inter, system-ui, sans-serif';
+      ctx.fillText('GUARÁ CONFLICT', 216, 168);
+
+      ctx.fillStyle = '#d4d4d8';
+      ctx.font = '700 20px ui-monospace, monospace';
+      ctx.fillText(`REF: ${purchaseState.ref}`, 76, 264);
+      ctx.textAlign = 'right';
+      ctx.fillText(`EMISSÃO: ${purchaseState.createdAt}`, 1004, 264);
+      ctx.textAlign = 'left';
+
+      roundRectPath(ctx, 76, 296, 928, 225, 20);
+      ctx.fillStyle = '#11131a';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+      ctx.stroke();
+
+      ctx.fillStyle = '#fb923c';
+      ctx.font = '800 18px ui-monospace, monospace';
+      ctx.fillText('INFORMAÇÕES DO JOGADOR', 108, 338);
+      ctx.fillStyle = '#a1a1aa';
+      ctx.font = '700 18px Inter, system-ui, sans-serif';
+      ctx.fillText('Nome real:', 108, 384);
+      ctx.fillText('Nick do Discord:', 108, 430);
+      ctx.fillText('Nick no jogo:', 108, 476);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 24px Inter, system-ui, sans-serif';
+      ctx.fillText(purchaseState.player.realName, 320, 384);
+      ctx.fillText(purchaseState.player.discord, 320, 430);
+      ctx.fillText(purchaseState.player.ingame, 320, 476);
+
+      roundRectPath(ctx, 76, 552, 928, 415, 20);
+      ctx.fillStyle = '#11131a';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+      ctx.stroke();
+
+      ctx.fillStyle = '#fb923c';
+      ctx.font = '800 18px ui-monospace, monospace';
+      ctx.fillText('ITENS REQUISITADOS', 108, 594);
+
+      let y = 644;
+      purchaseState.items.slice(0, 7).forEach(item => {
+        const sub = (item.qty * item.price).toFixed(2).replace('.', ',');
+        ctx.fillStyle = '#f4f4f5';
+        ctx.font = '700 22px Inter, system-ui, sans-serif';
+        ctx.fillText(`${item.qty}x ${item.name}`, 108, y);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#fb923c';
+        ctx.fillText(`R$ ${sub}`, 972, y);
+        ctx.textAlign = 'left';
+        y += 42;
+      });
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.beginPath();
+      ctx.moveTo(108, 902);
+      ctx.lineTo(972, 902);
+      ctx.stroke();
+
+      ctx.fillStyle = '#d4d4d8';
+      ctx.font = '800 22px Inter, system-ui, sans-serif';
+      ctx.fillText('VALOR TOTAL', 108, 942);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#fb923c';
+      ctx.font = '950 32px Inter, system-ui, sans-serif';
+      ctx.fillText(`R$ ${purchaseState.total.toFixed(2).replace('.', ',')}`, 972, 944);
+      ctx.textAlign = 'left';
+
+      roundRectPath(ctx, 76, 998, 928, 294, 20);
+      ctx.fillStyle = 'rgba(250, 204, 21, 0.1)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(250, 204, 21, 0.65)';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      ctx.fillStyle = '#fde047';
+      ctx.font = '900 22px ui-monospace, monospace';
+      ctx.fillText('ATENÇÃO — NÃO É COMPROVANTE DE PAGAMENTO', 108, 1046);
+      ctx.fillStyle = '#fffbeb';
+      ctx.font = '700 23px Inter, system-ui, sans-serif';
+      ctx.fillText('Esta imagem é apenas uma GUIA de requisição para auxiliar o ADM.', 108, 1094);
+      ctx.fillStyle = '#fb923c';
+      ctx.font = '900 24px Inter, system-ui, sans-serif';
+      ctx.fillText('ENVIE ESTA IMAGEM EM UM TICKET NO DISCORD JUNTO COM', 108, 1146);
+      ctx.fillText('O COMPROVANTE DE PAGAMENTO DO BANCO.', 108, 1180);
+      ctx.fillStyle = '#d4d4d8';
+      ctx.font = '700 19px ui-monospace, monospace';
+      ctx.fillText('Ticket Discord: https://discord.gg/EmfRHtjsZ2', 108, 1244);
+
+      const dataUrl = canvas.toDataURL('image/png');
+      const fileName = `guia-guaraconflict-${purchaseState.ref}.png`;
+
+      const previewImg = document.getElementById('guidePreviewImg');
+      const downloadLink = document.getElementById('guideDownloadLink');
+      const previewBox = document.getElementById('guidePreviewBox');
+      if (previewImg) previewImg.src = dataUrl;
+      if (downloadLink) {
+        downloadLink.href = dataUrl;
+        downloadLink.download = fileName;
+      }
+      if (previewBox) previewBox.classList.remove('hidden');
+
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('[data-tabs]').forEach(sec => {
+        const tabs = sec.dataset.tabs.split(',');
+        sec.classList.toggle('hidden', tab !== 'PRINCIPAL' && !tabs.includes(tab));
+      });
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        TacticalAudio.init();
+        const soundToggleBtn = document.getElementById('soundToggleBtn');
+        if (soundToggleBtn) {
+          soundToggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            TacticalAudio.toggle();
+          });
+        }
+
+        // Event delegation global para áudio estilo CS 1.6 e ripple tático
+        const interactiveSelector = 'button, a.pill, .nav-btn, .card, .hud-card, .strip, .news-card, .mod-item, .org-card, .notice-item, .floating-cart-btn';
+        document.addEventListener('pointerenter', (e) => {
+          const target = e.target.closest(interactiveSelector);
+          if (target) TacticalAudio.hover();
+        }, true);
+
+        document.addEventListener('click', (e) => {
+          const target = e.target.closest(interactiveSelector);
+          if (!target) return;
+          if (target.id === 'soundToggleBtn') return;
+          if (e.clientX || e.clientY) spawnTacticalRipple(e.clientX, e.clientY);
+          const isCloseBtn = /close/i.test(target.id || '');
+          if (isCloseBtn) TacticalAudio.close();
+          else TacticalAudio.click();
+        }, true);
+
+        renderSeasons();
+        renderStore();
+        updateCartUI();
+
+        document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+        document.getElementById('modSearch').addEventListener('input', e => renderMods(e.target.value));
+        document.getElementById('downloadModsBtn').addEventListener('click', downloadModListPng);
+        document.getElementById('closeNewsModal').onclick = () => document.getElementById('newsModal').classList.remove('open');
+
+        // Modal Petrikov
+        const openPetrikovBtn = document.getElementById('openPetrikovDossierBtn');
+        const closePetrikovBtn = document.getElementById('closePetrikovModal');
+        const petrikovModal = document.getElementById('petrikovModal');
+        if (openPetrikovBtn && petrikovModal) openPetrikovBtn.onclick = () => petrikovModal.classList.add('open');
+        if (closePetrikovBtn && petrikovModal) closePetrikovBtn.onclick = () => petrikovModal.classList.remove('open');
+        if (petrikovModal) {
+          petrikovModal.addEventListener('click', e => {
+            if (e.target === petrikovModal) petrikovModal.classList.remove('open');
+          });
+        }
+
+        // Modal Barkov's
+        const openBarkovBtn = document.getElementById('openBarkovDossierBtn');
+        const closeBarkovBtn = document.getElementById('closeBarkovModal');
+        const barkovModal = document.getElementById('barkovModal');
+        if (openBarkovBtn && barkovModal) openBarkovBtn.onclick = () => barkovModal.classList.add('open');
+        if (closeBarkovBtn && barkovModal) closeBarkovBtn.onclick = () => barkovModal.classList.remove('open');
+        if (barkovModal) {
+          barkovModal.addEventListener('click', e => {
+            if (e.target === barkovModal) barkovModal.classList.remove('open');
+          });
+        }
+
+        const openCartModal = () => document.getElementById('cartModal').classList.add('open');
+        document.getElementById('openCartBtn').onclick = openCartModal;
+        document.getElementById('floatingCartBtn').onclick = openCartModal;
+        document.getElementById('closeCartModal').onclick = () => document.getElementById('cartModal').classList.remove('open');
+
+        document.getElementById('toggleTutorialBtn').onclick = () => {
+          document.getElementById('paymentTutorialBox').classList.toggle('hidden');
+        };
+        document.getElementById('closeTutorialBtn').onclick = () => {
+          document.getElementById('paymentTutorialBox').classList.add('hidden');
+        };
+
+        ['playerRealName', 'playerDiscord', 'playerIngame'].forEach(id => {
+          document.getElementById(id).addEventListener('input', resetCheckoutSteps);
+        });
+
+        document.getElementById('generatePurchaseBtn').onclick = () => {
+          const player = getPlayerInfo();
+          if (!cart.length || !player.realName || !player.discord || !player.ingame) {
+            showToast('Preencha todos os campos obrigatórios.');
+            return;
+          }
+
+          const total = cart.reduce((a, b) => a + b.qty * b.price, 0);
+          const ref = `GC-${Date.now().toString().slice(-6)}`;
+          const amountStr = total.toFixed(2);
+          const brCode = `0002010102122684BR.GOV.BCB.PIXGUARACONFLICT520400005303986540${amountStr}5802BR5914GUARA CONFLICT6008BRASILIA62070503${ref}6304`;
+
+          purchaseState = {
+            ref,
+            createdAt: new Date().toLocaleString('pt-BR'),
+            player,
+            items: cart.map(i => ({ ...i })),
+            total,
+            brCode
+          };
+
+          document.getElementById('purchaseRefBadge').textContent = `REF: ${ref}`;
+          document.getElementById('brCodeOutput').textContent =
+            `Referência: ${ref}\nJogador: ${player.realName} | Discord: ${player.discord} | Jogo: ${player.ingame}\nTotal: R$ ${total.toFixed(2).replace('.', ',')}\n\nBR Code (Copia e Cola):\n${brCode}`;
+
+          document.getElementById('purchaseStepBox').classList.remove('hidden');
+          document.getElementById('generateGuideBtn').classList.add('hidden');
+          document.getElementById('claimProductsBtn').classList.add('hidden');
+          document.getElementById('guidePreviewBox').classList.add('hidden');
+          showToast('Compra gerada! Copie o BR Code para liberar a guia.');
+        };
+
+        document.getElementById('copyBrCodeBtn').onclick = () => {
+          if (!purchaseState) return;
+          copyTextFallback(purchaseState.brCode);
+          document.getElementById('generateGuideBtn').classList.remove('hidden');
+          TacticalAudio.confirm();
+          showToast('BR Code copiado! Botão GERAR GUIA (PNG) liberado.');
+        };
+
+        document.getElementById('generateGuideBtn').onclick = () => {
+          if (!purchaseState) return;
+          generateGuidePng();
+          document.getElementById('claimProductsBtn').classList.remove('hidden');
+          TacticalAudio.confirm();
+          showToast('Guia PNG gerada! Agora clique em RECEBER PRODUTOS.');
+        };
+      } catch (err) {
+        document.body.innerHTML = `<pre style="padding:24px;color:#fb923c;">Erro ao iniciar: ${err.message}</pre>`;
+      }
+    });
+  </script>
+</body>
+</html>
